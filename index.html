@@ -1,1315 +1,534 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prateek Tiwari - M.Tech CSE student at IIIT Hyderabad. Portfolio showcasing projects in web development, database systems, and software engineering.">
-    <meta name="keywords" content="Prateek Tiwari, IIIT Hyderabad, Computer Science, Web Development, Portfolio, Software Engineer">
-    <meta name="author" content="Prateek Tiwari">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Prateek Tiwari - Software Developer Portfolio">
-    <meta property="og:description" content="M.Tech CSE student at IIIT Hyderabad specializing in web development and software engineering">
-    <meta property="og:type" content="website">
-    
-    <title>Prateek Tiwari - Personal Portfolio</title>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-    <style>
-        /* ===== PROFESSIONAL MINIMAL PORTFOLIO STYLES ===== */
-        :root {
-            /* Professional Color Palette */
-            --primary-color: #1a365d;
-            --primary-light: #2c5282;
-            --primary-dark: #153e75;
-            --accent-color: #2d3748;
-            --text-primary: #2d3748;
-            --text-secondary: #4a5568;
-            --text-light: #718096;
-            --background-light: #f7fafc;
-            --background-white: #ffffff;
-            --border-color: #e2e8f0;
-            --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.1);
-            --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.05);
-            --shadow-elevated: 0 10px 15px rgba(0, 0, 0, 0.1);
-            
-            /* Professional Typography */
-            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
-            
-            /* Spacing System */
-            --spacing-xs: 0.5rem;
-            --spacing-sm: 1rem;
-            --spacing-md: 1.5rem;
-            --spacing-lg: 2rem;
-            --spacing-xl: 3rem;
-            --spacing-2xl: 4rem;
-            --section-padding: 5rem 0;
-            --container-padding: 0 1.5rem;
-            --border-radius: 6px;
-            --border-radius-lg: 12px;
-            
-            /* Minimal Transitions */
-            --transition: all 0.2s ease;
-        }
-
-        /* ===== GLOBAL STYLES ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            font-family: var(--font-primary);
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--background-light);
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: var(--container-padding);
-        }
-
-        /* ===== HEADER & NAVIGATION ===== */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            transition: var(--transition-base);
-        }
-
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            transition: var(--transition-base);
-        }
-
-        .logo-image {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary-color);
-            transition: var(--transition-base);
-        }
-
-        .logo-image:hover {
-            border-color: var(--primary-dark);
-            transform: scale(1.05);
-            cursor: pointer;
-        }
-
-        .logo:hover {
-            transform: translateY(-2px);
-        }
-
-        /* Image Modal Styles */
-        .image-modal {
-            display: none;
-            position: fixed;
-            z-index: 10000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
-        }
-
-        .modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: var(--border-radius-lg);
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .modal-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--text-primary);
-            border: none;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition-base);
-        }
-
-        .modal-close:hover {
-            background: white;
-            transform: scale(1.1);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition-base);
-            position: relative;
-        }
-
-        .nav-link:hover {
-            color: var(--primary-color);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-color);
-            transition: var(--transition-base);
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* ===== HERO SECTION ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            background: var(--background-white);
-            position: relative;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            color: var(--text-primary);
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero-title {
-            font-size: clamp(2.5rem, 4vw, 3.5rem);
-            font-weight: 600;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            margin-bottom: var(--spacing-lg);
-            color: var(--text-secondary);
-            font-weight: 400;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: var(--spacing-xl);
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            color: var(--text-secondary);
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: var(--spacing-md);
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            padding: 0.75rem 1.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius);
-            font-size: 0.9rem;
-            font-weight: 500;
-            text-decoration: none;
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .btn-primary {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            border-color: var(--primary-dark);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-primary);
-            border-color: var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            background: var(--background-light);
-            color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        .btn-disabled {
-            background: var(--background-light);
-            color: var(--text-light);
-            cursor: not-allowed;
-            border-color: var(--border-color);
-        }
-
-        .btn-disabled:hover {
-            background: var(--background-light);
-            color: var(--text-light);
-            border-color: var(--border-color);
-        }
-
-        /* ===== SECTION STYLES ===== */
-        .section {
-            padding: var(--section-padding);
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
-        }
-
-        .section-subtitle {
-            font-size: 1.1rem;
-            text-align: center;
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-2xl);
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            font-weight: 400;
-        }
-
-        /* ===== ABOUT SECTION ===== */
-        .about {
-            background: var(--background-light);
-        }
-
-        .about-content {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-info h3 {
-            font-size: 1.25rem;
-            color: var(--primary-color);
-            margin-bottom: var(--spacing-md);
-            font-weight: 600;
-        }
-
-        .about-info p {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--spacing-md);
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: var(--spacing-lg);
-            background: var(--background-white);
-            border-radius: var(--border-radius);
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-
-        .stat-item:hover {
-            box-shadow: var(--shadow-card);
-        }
-
-        .stat-number {
-            display: block;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 500;
-        }
-
-        /* ===== SKILLS SECTION ===== */
-        .skills {
-            background: var(--background-white);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: var(--spacing-lg);
-        }
-
-        .skill-category {
-            background: var(--background-white);
-            padding: var(--spacing-lg);
-            border-radius: var(--border-radius);
-            border: 1px solid var(--border-color);
-        }
-
-        .skill-category h3 {
-            font-size: 1.1rem;
-            color: var(--text-primary);
-            margin-bottom: var(--spacing-md);
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            font-weight: 600;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-xs);
-        }
-
-        .skill-tag {
-            background: var(--background-light);
-            color: var(--text-primary);
-            padding: 0.4rem 0.8rem;
-            border-radius: var(--border-radius);
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-        }
-
-        /* ===== PROJECTS SECTION ===== */
-        .projects {
-            background: var(--background-light);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: var(--spacing-lg);
-        }
-
-        .project-card {
-            background: var(--background-white);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-
-        .project-card:hover {
-            box-shadow: var(--shadow-elevated);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 160px;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: white;
-        }
-
-        .project-content {
-            padding: var(--spacing-lg);
-        }
-
-        .project-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .project-description {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: var(--spacing-md);
-            font-size: 0.95rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-xs);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .tech-tag {
-            background: var(--background-light);
-            color: var(--text-secondary);
-            padding: 0.25rem 0.6rem;
-            border-radius: var(--border-radius);
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-        }
-
-        .project-links {
-            display: flex;
-            gap: var(--spacing-sm);
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: var(--transition);
-            padding: 0.5rem 0;
-        }
-
-        .project-link:hover {
-            color: var(--primary-dark);
-        }
-
-        .project-link.disabled {
-            color: var(--text-light);
-            cursor: not-allowed;
-        }
-
-        .project-link.disabled:hover {
-            color: var(--text-light);
-        }
-
-        /* ===== CONTACT SECTION ===== */
-        .contact {
-            background: var(--background-white);
-            border-top: 1px solid var(--border-color);
-        }
-
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-xl);
-            margin-top: var(--spacing-xl);
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 60px;
-            height: 60px;
-            background: var(--background-light);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .contact-link:hover {
-            color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            background: var(--text-primary);
-            color: white;
-            text-align: center;
-            padding: var(--spacing-lg) 0;
-            font-size: 0.9rem;
-        }
-
-        .footer p {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        /* ===== SCROLL TO TOP ===== */
-        .scroll-to-top {
-            position: fixed;
-            bottom: var(--spacing-lg);
-            right: var(--spacing-lg);
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 1000;
-            box-shadow: var(--shadow-card);
-        }
-
-        .scroll-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-to-top:hover {
-            background: var(--primary-dark);
-        }
-
-        /* ===== IMAGE MODAL ===== */
-        .image-modal {
-            display: none;
-            position: fixed;
-            z-index: 10000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-elevated);
-        }
-
-        .modal-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: var(--spacing-md);
-            right: var(--spacing-md);
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--text-primary);
-            border: none;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .modal-close:hover {
-            background: white;
-        }
-
-        /* ===== ANIMATIONS ===== */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        .floating {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .animate {
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        .nav-link.active {
-            color: var(--primary-color) !important;
-        }
-
-        .nav-link.active::after {
-            width: 100% !important;
-        }
-
-        .header.scrolled {
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        /* ===== RESPONSIVE DESIGN ===== */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            
-            .about-stats {
-                grid-template-columns: 1fr;
-            }
-            
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .contact-info {
-                grid-template-columns: 1fr;
-            }
-            
-            :root {
-                --section-padding: 4rem 0;
-                --container-padding: 0 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-image {
-                width: 150px;
-                height: 150px;
-            }
-            
-            .skill-category {
-                padding: 2rem;
-            }
-            
-            .project-content {
-                padding: 1.5rem;
-            }
-            
-            .contact-item {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prateek Tiwari | Software Engineering and AI/ML</title>
+<meta name="description" content="Prateek Tiwari, M.Tech Computer Science at IIIT Hyderabad (2027). Distributed systems and language models: why each project was built, how it works, and what it measured.">
+<link rel="canonical" href="https://prateek-tiwari10.github.io/personal_Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prateek Tiwari | Software Engineering and AI/ML">
+<meta property="og:description" content="M.Tech Computer Science, IIIT Hyderabad. Distributed systems and language models: why I built each one, how it works, and what it measured.">
+<meta property="og:url" content="https://prateek-tiwari10.github.io/personal_Portfolio/">
+<meta property="og:image" content="https://prateek-tiwari10.github.io/personal_Portfolio/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101a4b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply a saved light/dark choice before the page paints.
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Prateek Tiwari",
+  "url": "https://prateek-tiwari10.github.io/personal_Portfolio/",
+  "email": "mailto:tprateek1005@gmail.com",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "International Institute of Information Technology, Hyderabad" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Allahabad" },
+  "knowsAbout": ["Distributed systems", "C++", "Python", "Large language models", "Retrieval-augmented generation", "PyTorch"],
+  "sameAs": [
+    "https://github.com/Prateek-Tiwari10",
+    "https://www.linkedin.com/in/prateek-tiwari-3b3b41242",
+    "https://leetcode.com/u/_prateek_tiwari/"
+  ]
+}
+</script>
 </head>
 <body>
-    <!-- Header & Navigation -->
-    <header class="header">
-        <nav class="nav container">
-            <a href="#" class="logo" onclick="openImageModal(event)">
-                <img src="photo.jpeg" alt="Prateek Tiwari" class="logo-image">
-            </a>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<a class="skip" href="#projects">Skip to projects</a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title fade-in-up">Prateek Tiwari</h1>
-                <p class="hero-subtitle fade-in-up">M.Tech Computer Science & Engineering</p>
-                <p class="hero-description fade-in-up">
-                    Passionate software developer and researcher at IIIT Hyderabad, specializing in web development, 
-                    database systems, and creating innovative software solutions. Currently pursuing M.Tech in CSE 
-                    with focus on algorithms and software engineering.
-                </p>
-                <div class="hero-buttons fade-in-up">
-                    <a href="#projects" class="btn btn-primary">
-                        <i class="fas fa-code"></i>
-                        View Projects
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <i class="fas fa-envelope"></i>
-                        Get In Touch
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top">Prateek Tiwari</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme">Dark</button>
+  </div>
+</header>
 
-    <!-- About Section -->
-    <section id="about" class="section about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <p class="section-subtitle">
-                Focused on continuous learning and technological growth.
-            </p>
-            <div class="about-content">
-                <div class="about-info">
-                    <h3>My Journey</h3>
-                    <p>
-                        I am currently pursuing my M.Tech in Computer Science and Engineering at the prestigious 
-                        International Institute of Information Technology, Hyderabad. My academic journey has been 
-                        driven by a deep fascination with algorithms, software engineering principles, and modern 
-                        web development technologies.
-                    </p>
-                    <p>
-                        My research interests span across software systems design, database optimization, and 
-                        creating user-centric applications. I believe in the power of clean code, efficient 
-                        algorithms, and innovative problem-solving approaches to build software that makes a 
-                        real-world impact.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+<main id="top">
 
-    <!-- Skills Section -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <p class="section-subtitle">
-                Technologies and tools I work with
-            </p>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">C++</span>
-                    
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-globe"></i> Web Technologies</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">React.js</span>
-                        <span class="skill-tag">Node.js</span>
-                        
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">REST APIs</span>
-                        
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-database"></i> Database Systems</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">MySQL</span>
-                        
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">Database Design</span>
-                        <span class="skill-tag">Data Modeling</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools & Frameworks</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">Linux</span>
-                        
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ======================== INTRO ======================== -->
+<section class="wrap intro">
+  <div class="intro-text">
+    <h1>
+      <span>Prateek Tiwari</span>
+      <span lang="hi">प्रतीक तिवारी</span>
+    </h1>
+    <p class="name-note">The Hindi spelling was written by a language model I trained from scratch. <a href="https://hinglish-translit.gentleground-e8984580.uaenorth.azurecontainerapps.io">Try it with your name</a>.</p>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">
-                Showcasing my work and technical expertise
-            </p>
-            <div class="projects-grid">
-                <!-- Seam Carving Image Resizer -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-image"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Seam Carving Image Resizer</h3>
-                        <p class="project-description">
-                            Advanced image processing application implementing the seam carving algorithm for content-aware 
-                            image resizing. Uses dynamic programming to find optimal seams and preserves important image 
-                            features while intelligently removing less significant pixels.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Computer Vision</span>
-                            <span class="tech-tag">Dynamic Programming</span>
-                            <span class="tech-tag">Image Processing</span>
-                            <span class="tech-tag">Algorithms</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link disabled" onclick="showComingSoon('Seam Carving')">
-                                <i class="fab fa-github"></i>
-                                Source Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <p class="lead">I’m an M.Tech student in computer science at IIIT Hyderabad, graduating in June 2027. I build distributed systems and language models, and I measure whether they work: against a baseline, on a test set, or by killing servers mid-write.</p>
+    <p class="lead">I’m looking for internships and new-grad roles in software engineering and AI/ML.</p>
 
-                <!-- POSIX Shell Implementation -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-terminal"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">POSIX Shell Implementation</h3>
-                        <p class="project-description">
-                            Custom Unix shell implementation following POSIX standards. Features command parsing, 
-                            process management, I/O redirection, pipe handling, job control, and built-in commands. 
-                            Demonstrates deep understanding of operating systems and system programming.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">C</span>
-                            <span class="tech-tag">Systems Programming</span>
-                            <span class="tech-tag">POSIX</span>
-                            <span class="tech-tag">Unix/Linux</span>
-                            <span class="tech-tag">Process Control</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link disabled" onclick="showComingSoon('POSIX Shell')">
-                                <i class="fab fa-github"></i>
-                                Source Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- P2P Distributed File Sharing -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-share-alt"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">P2P Distributed File Sharing</h3>
-                        <p class="project-description">
-                            Peer-to-peer file sharing system with distributed architecture. Implements efficient 
-                            file chunking, peer discovery, fault tolerance, and load balancing. Features secure 
-                            file transfer protocols and network optimization for reliable distributed computing.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Distributed Systems</span>
-                            <span class="tech-tag">Networking</span>
-                            <span class="tech-tag">P2P Protocols</span>
-                            <span class="tech-tag">File Systems</span>
-                            <span class="tech-tag">Concurrency</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link disabled" onclick="showComingSoon('P2P File Sharing')">
-                                <i class="fab fa-github"></i>
-                                Source Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vidya Vichar - Educational Platform -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Vidya Vichar - Educational Platform</h3>
-                        <p class="project-description">
-                            Full-stack educational platform for interactive classroom experiences. Features real-time 
-                            Q&A system, course management, student-teacher interactions, authentication system, and 
-                            comprehensive dashboards for admins, teachers, and students with MongoDB integration.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React.js</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                            <span class="tech-tag">Express.js</span>
-                            <span class="tech-tag">JWT Auth</span>
-                            <span class="tech-tag">Full Stack</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link disabled" onclick="showComingSoon('Vidya Vichar')">
-                                <i class="fab fa-github"></i>
-                                Source Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <div class="contact-content">
-                <h2 class="section-title">Get In Touch</h2>
-                
-                <div class="contact-links">
-                    <a href="mailto:tprteek2001@gmail.com" class="contact-link" title="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/prateek-tiwari-3b3b41242" class="contact-link" target="_blank" title="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/Prateek-Tiwari10" class="contact-link" target="_blank" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.iiit.ac.in/" class="contact-link" target="_blank" title="IIIT Hyderabad">
-                        <i class="fas fa-university"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Prateek Tiwari. Crafted with ❤️ at IIIT Hyderabad</p>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scrollToTop">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="image-modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeImageModal()">
-                <i class="fas fa-times"></i>
-            </button>
-            <img src="photo.jpeg" alt="Prateek Tiwari - Profile Photo" class="modal-image">
-        </div>
+    <div class="actions">
+      <a class="button" href="resume/software-engineering/Prateek_Tiwari_Resume.pdf">Software engineering resume</a>
+      <a class="button" href="resume/ai-ml/Prateek_Tiwari_Resume.pdf">AI/ML resume</a>
     </div>
+    <ul class="contact-line">
+      <li><a href="mailto:tprateek1005@gmail.com">tprateek1005@gmail.com</a></li>
+      <li><a href="https://github.com/Prateek-Tiwari10">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/prateek-tiwari-3b3b41242">LinkedIn</a></li>
+      <li><a href="https://leetcode.com/u/_prateek_tiwari/">LeetCode</a></li>
+    </ul>
+  </div>
+  <aside class="card" aria-label="Quick facts">
+  <div class="portrait">
+    <svg role="img" aria-label="Illustrated avatar of Prateek Tiwari" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1744 1744" fill="none" shape-rendering="auto"><mask id="viewboxMask"><rect width="1744" height="1744" rx="0" ry="0" x="0" y="0" fill="#fff" /></mask><g mask="url(#viewboxMask)"><g transform="translate(531 487)"><path d="M554 727.7c-99.2 297-363.8 388.6-503.7 19.8-19.3-50.7 31-69.5 66.2-91.9 24.1-15.3 36.8-28.5 35.3-42.2-7-64.4-36.9-243.8-36.9-243.8l-3-5.8s.7-1.6-2.2 1.2c-3 3-9.9 34.2-37 34.2-24.5 0-49.2-10.9-61-86.3C7.2 285.6 9.6 214 40 201c12.5-5.3 24-7.2 35.2-.8 11.3 6.4-13-22 112-126C268.4 6.4 396.7-3.5 448.5 8 500.3 19.5 552 44.8 574.9 98.5c27.8 65-25.9 114.3-14 262.5-2.2 53.6.8 171.2-146.6 210.6-28 7.5-19.3 48.4 22.7 58.4 67 21 117 72.3 117 97.9" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="m554 266.2.1-1.4c4.1-36.4 8.2-71.7 27.1-103.4 6.5 4.4 5.7 10 3.7 15.2-19.9 51.2-18 104.4-16.2 157.6l.4 14c2.1 66.4-14.5 126.8-58.7 177.5-15.4 17.6-35.8 29.8-56.5 40.3-21.4 11-25.9 20.1-19.2 43.6l.8 2.6c1.4 3.9 2.8 7.9-1 11.8-4.5 4.6-9.5 3.3-14.8 1.8l-.6-.1a406.4 406.4 0 0 1-137-68.3c-6-4.4-10.8-10.3-15.5-16.1l-.3-.4c-2.5-3-3-7.8.5-10.4 3.3-2.5 5.8-.5 8.7 1.8l1 .9a145.5 145.5 0 0 0 76.3 31.7c13.4 1.4 26.6.9 40 .4 7.4-.3 14.8-.6 22.3-.5 10.2 0 18.7-4.7 26.7-9.2l2.8-1.6c27.8-15.5 54.3-32.8 72.2-60.7 16.1-25 25.9-52.2 31.6-80.9 7.2-36.1 6.6-72.7 6-109.8-.3-12-.5-24.2-.5-36.4ZM50.6 190.8c21.9-1.7 34 11.2 44.3 26.3a140.4 140.4 0 0 1 22.4 61.5c.5 3.7 1 7.6-1.2 11.3-4.5.6-4.9-3-5-5.6-.5-20.7-9.7-38.7-18.9-56.1-6.6-12.5-16.2-24.6-31.4-27.6-17.2-3.5-33 12-40.8 32.2-14.5 37.6-12 74.6 1.4 111 5.8 15.9 13.1 32.1 27.8 43.2 14.8 11.3 32.7 9.3 43.6-5.7l2-2.5c2-2.6 4-5.1 5-8 2.1-5.8 5.4-11.2 11.3-10.4 6.8 1 8 8.3 8.7 14a3661 3661 0 0 0 22 156.7l5.9 38.8c2.6 17.1 5.6 41.7 3.6 52.1a28 28 0 0 0-.3 2.2c-.4 2.8-.6 5-4.2 5.5-4.9.8-7-2-7.7-6.4-2.3-17-3-23.6-4-49.6-.9-25.2-5.6-50-10.4-74.9l-5-27c-5.2-30.8-10.3-62-10.8-97l-2 3c-7.6 11.3-13.7 20.5-24.5 24a40.5 40.5 0 0 1-46.1-12.5 127.8 127.8 0 0 1-28.8-55.8c-8.4-34-9.9-67.1.9-100.6 5.2-16.1 23.7-44.7 42.2-42Zm34.6 127.5c4.4 3.2 8.4 6 12-5.4-1.1-42.2-14.7-69.2-35.8-70.3 11.2 14.6 22 28.8 23 48.5a32.3 32.3 0 0 1-10.7-8.8c-2-2.2-4-4.4-6.5-6l-3-2.4c-4.8-3.6-9.7-7.4-17.8-4.5 3.8 5.8 9 10 14.3 14 6 4.7 12 9.3 15.6 16.5-10.6 7.7-15.2 17.7-9.7 29.9 4.8 10.5 11.9 19.2 25.9 19.8-.6-6.3-4.7-10.9-8.8-15.4-5-5.4-9.7-10.6-7.5-18.6 3.2-1.5 6.2.7 9 2.7Z" fill="var(--on-marker)"/></g><g transform="translate(178 1057)"><path d="m1351 688-1369-3.3s11.4-97 44.3-189.1c41.2-115.2 107.2-232 125-246.1 20.8-16.8-11.6-18.2 3.4-41.2 33.5-51.1 147-97.5 179.8-114.1 58.7-29.8 164.8-47.8 164.8-47.8l27.2 53.5s63.5 21.9 138.6 24.4c40.5 1.3 134.4-29.5 134.4-29.5L788.3 37s169.5 34.8 253.3 85.6c48.3 29.3 108.5 75 110 101.2 2.2 39.8 1.7 36.7 24 51.9 53.5 36.2 98.8 122 121.2 191.2C1314.4 521.1 1351 688 1351 688Z" fill="#fff"/><path d="m924.7 688-94.5-.3L843 482.6l-43.4-379.4s-110.1 29-147 27c-31.4-1.5-123.7-22-123.7-22s51 280 55.9 374.4C587.3 533.9 576 688 576 688l-209.4-1.2L276 489s51-133.4 101.5-206.7c9-13.1-22.8-16-64.1-14-42.2 2-164.2-13.8-162.4-44.5 3-51.3 150.5-113 183.4-129.6C393 64.4 499.2 46.4 499.2 46.4l27.3 53.5S590 121.8 665 124.3c40.5 1.3 134.4-29.5 134.4-29.5L788.3 37s169.6 34.8 253.4 85.6c48.3 29.3 122 66.1 111.2 120.3-2.3 12-207 47-187.2 89.8 24.6 53 88.8 118.6 79 135-16 27-40.8 67.7-69.5 103.3-20.2 25-50.5 117-50.5 117Z" fill="var(--on-marker)"/><path fill-rule="evenodd" clip-rule="evenodd" d="M301.5 563.4c20.5 40.6 41 81.3 56 124.6 6.6 0 12 0 17.7-1l-4.3-11a672.5 672.5 0 0 0-19.6-47.8 5876 5876 0 0 0-34.2-70.7c-9.4-19.2-18.8-38.3-28-57.5-3.8-8-6-16.9-1.3-25.8 6.7-12.8 12.6-26 18.4-39.2l5.2-11.8c11-24.4 24.5-47.6 38-70.9 10.6-18.1 21.2-36.3 30.6-55 8-16.3 5.6-24.5-12-30a48.4 48.4 0 0 0-10.5-2.3c-8.6-.7-17.2-1.2-25.9-1.7-26.4-1.5-52.9-3-78.6-10.8-8-2.4-16.3-3.7-24.6-5-8-1.3-16-2.6-23.8-4.9l-4.6-1.3c-14.8-4.2-30-8.6-41.4-20.3l1.7-2.4c1-1.3 1.8-2.5 2.8-3.5 25.5-28.7 59-47 92.3-65.1l20-11a963.1 963.1 0 0 1 62.6-31.4c7.9-3.7 15.8-7.4 23.7-11.3A394 394 0 0 1 423 71.5c10.6-3.1 21.4-5.6 32.2-8 7.8-1.9 15.6-3.7 23.3-5.7 20.1-5.3 23.8-4 29 15.7l9.1 34.2a2051 2051 0 0 1 26.8 106.6c8.7 40.7 14.4 82 17.2 123.5a1480 1480 0 0 0 6.8 70.7c3.7 32.2 7.3 64.3 8 96.7.5 20.8-.1 41.6-.8 62.4l-.8 29c-.3 13.5-1.8 26.9-3.3 40.2-2 17-4 34-3.3 51.2 6.7 0 12.2 0 17.8-1.2l.6-16.2c.2-10.2.5-20 1.6-29.6 5.7-51 4.8-102 3.7-153-.7-33.6-3.6-67-8.4-100.2a605.8 605.8 0 0 1-4.6-52.8c-1.3-23-2.6-46.1-7.3-69a1627 1627 0 0 1-6.7-34.2 906 906 0 0 0-13-61.8c-.2-1-.6-2-1-3-1.2-3-2.5-6 .6-8.9 4-3.8 9.1-2.7 14-1.4A373 373 0 0 0 690 167.3c31.6-2.4 62.8-5.8 91.8-19.5 8.7-4 15.5-1.5 17.4 9 1 5.6 1.7 11.2 2.4 16.9 1 7.9 2.1 15.8 3.8 23.4 7.8 34.8 10 70 12 105.2 1 16.1 2 32.2 3.5 48.3 1.1 12 2 24.2 2.8 36.3 1 14.6 2 29.1 3.6 43.7 6.3 60.7 4.7 121.5 2.7 182.3l-.7 20c-.7 18.4-1.4 36.7-1.4 55 5.8 0 10.4 0 15.4-1l.8-5.3c1-6.5 2-12.5 2-18.4l.3-44.7c.1-28 .3-56.2 1.6-84.2 1.7-37 .6-74-3.2-111-2.7-26.2-4.5-52.4-6.3-78.7-1.7-24.1-3.4-48.3-5.7-72.4-4.5-46-10.5-92-20.5-137.3a2499.2 2499.2 0 0 1-13.8-68.7c-.5-2.4-.4-5-.4-7.4v-4c-.3-6.4 2.7-8.5 9.1-7.2a642.2 642.2 0 0 1 79.2 18.8c21 6.9 41.7 15 62.3 23 7.3 3 14.7 5.8 22 8.6a446.7 446.7 0 0 1 141 84.8c13 11.7 24.1 25.1 31.8 40.6 4.5 9.3-.3 19.2-9.6 21l-9.2 1.9c-22.7 4.4-45.4 9-67.6 15.7a251.6 251.6 0 0 0-92.9 50.8c-7.6 6.6-8.7 14.7-4.5 23.2 4 8 8.4 16 13.2 23.6 5.8 9.2 11.7 18.4 17.7 27.5a705.7 705.7 0 0 1 42 70c3.2 6.5 4 13-.3 18-9.4 10.8-16.8 22.9-24.3 35a360.3 360.3 0 0 1-16.9 25.7 486 486 0 0 0-53.6 90.3c-3.6 7.9-6.6 16-9.7 24.2-4.8 13-9.7 25.8-16.5 37.7 7.5 0 14 0 20.6-1 10.7-33 23.5-64.2 41.5-93 23-37.1 47.5-73.3 72.3-109.3 6.3-9 9.7-18.8 3.8-31a589 589 0 0 0-27-48.5l-.4-.7c-13.9-23-28.7-45.6-43.7-68-4.7-7.2-2.2-12 3-16.8a158.1 158.1 0 0 1 41.7-26.7 355.4 355.4 0 0 1 102.9-29.7c12.8-1.7 22.3.7 32 7.6 34.6 24.3 64.6 51 82.6 90.3l8.7 18.7c12.8 27.6 25.6 55.2 35.5 84a1107 1107 0 0 1 41 147.4c5.8 25.6 11.6 51.2 18.2 76.7 4.9 0 8.6 0 12-1-5.3-21.6-9-43.3-12.8-65-4.7-27-9.4-54-17-80.4l-1.4-5.3c-6.6-23.2-13.2-46.4-21.1-69a882 882 0 0 0-52-121.3c-18.2-34.7-45.8-61.4-77.7-84.9-1.4-1-3.2-1.9-5-2.8-6-3.1-12.7-6.5-9.7-16.8 5.2-17.6 1.8-33.7-13.7-46.3a86.8 86.8 0 0 1-9.6-9.7l-3-3.3c-41.4-45.3-95.8-72.5-151.8-97-36.4-15.9-74.5-28.1-112.6-40-23.7-7.3-48-13.2-73-15-12.7-1-18 4.8-16.5 16.8.4 3 .8 6 1 9 .8 6.7 1.5 13.5 3.1 20 2.8 11.2-3.2 17.2-12 21.2-22 9.8-45.4 17.3-69.4 18.8-52.8 3.3-105.4.7-156-16.9-8.5-3-13.3-7.4-16.9-14.7-2.5-5-4.7-10.2-6.8-15.3a224 224 0 0 0-11-23c-5.4-9.6-11.8-11.8-21.6-8.6-6.4 2-12.8 3.7-19.3 5C434.6 50.4 399.3 59 366.5 75c-46 22.4-91.7 45.1-136 70.3-30.3 17.2-60 34.8-82.7 61.3-6.2 7.3-7.5 14.5-2.5 22.2 4.2 6.5 3.9 11.5-2 17a139.2 139.2 0 0 0-22.8 30c-1.8 2.8-3.5 5.7-5.4 8.5-21 32-39.7 65.2-56 99.5A873.4 873.4 0 0 0 26.7 463l-1 2.8c-7.9 22-15.7 43.9-21.3 66.5a925 925 0 0 1-5.6 21.5 563.4 563.4 0 0 0-8.8 35.3c-6.6 32.9-12.2 66-17 98.9 6.7 0 12.1 0 18-1l8-46c2-12.3 4-24.5 6.2-36.6 11-63 32.6-123 57-182a838.3 838.3 0 0 1 91-160.9c4-5.6 9-7.2 15.7-7.8 16.4-1.5 31.6 2.9 46.8 7.2 7.8 2.3 15.6 4.5 23.5 6l15.7 2.8c27 5 54 10 81.8 11.4 2.9.2 5.8.2 8.7.2 8.1 0 16.5 0 25.3 3l-8.4 13.6-23.8 38.6a729.7 729.7 0 0 0-50 95.6 948.5 948.5 0 0 1-18.2 39.1c-3.8 7.6-4.9 14.6-1.7 22l1.3 3c6 14 11.9 27.8 18.6 41.4l13 25.8Zm476.8-452c4.8-2.6 10.3-5.4 11.2 3.7 1.8 10.6-5.4 14.2-11.5 17.3l-1.8 1c-17.5 9.2-37 14-56.8 16.2a437 437 0 0 1-145.1-5.8c-9.6-2.2-18.8-5.6-27.4-10-5.6-2.7-8.1-6.8-6.8-12.5 1.5-6 5.5-5 9.5-4l2.4.6 19.4 3.8c16.5 3.3 33.1 6.6 49.9 9a293 293 0 0 0 103.8-2.9l1-.1c18-3.8 35.8-7.5 52.2-16.2Z" fill="var(--on-marker)"/><path d="M200 688c3-35 7-69.8 11.4-104.7 3.6-29.7 4-60 17.4-88 1-2.4 2.3-4.6 3.8-6.7 2.3-3.1 5-6.8 9.7-5.2 5.3 1.7 3.6 6.4 2.7 9.9-8 32.1-13.3 64.8-17.7 97.5-4.1 31.5-6.2 63.3-9.4 96-5.8 1.2-11.2 1.2-18 1.2ZM1150.9 688c-9.8-36.3-12.8-73.7-23.3-109.7-6.2-21-9.8-42.8-17.9-63.4-1.6-4.2-.5-9 4-11.2 4.4-2.3 7.4 1.3 9.9 4.3a55.4 55.4 0 0 1 9.9 22.1c11.5 43.4 20.8 87.4 27.6 131.7 1.2 8 1.2 16 1.9 25.2-3.5 1-7.3 1-12.1 1Z" fill="var(--on-marker)"/></g><g transform="translate(266 207)"><path d="M311 308.3c49.8-98.3 306.2-189.8 285.5-205.6-.3-5.2 3-8 7.3-9.2 45-12.8 90.6-23.5 137.8-21.2 45.5 2.2 80.2 23.4 100.6 64.4 11.3 22.7 19.4 47.1 18 73.3a25.7 25.7 0 0 0 10.8 24c32.7 25.8 36 88.8 5.5 116.8-4.7 4.3-.7 9.5 1 16 4 16-6 30.7-14.7 43.8-8.6 13-9.3 29-18.2 42.6-1.3-45.3 6-91.7-16.7-136a158.7 158.7 0 0 1-78.5 56.2 248 248 0 0 1-130.4 9.2c-30-5.6-60.7-7.9-91.2-9.7a121.5 121.5 0 0 0-95.2 33.7 81.7 81.7 0 0 0-25.2 56.7c-2 31-4.4 62-2 93 .5 7.9-.8 16.5-10.5 17.9-7.8 1-14-3-19-9.8-8.6-12-7.2-27.4-15.1-40a84.1 84.1 0 0 0-57.2-40.4c-3.6-.7-6.5 1-9.7 2.3-10.8 4.6-14.8 1.2-16.7-10.7-4.3-28.3-15.9-69 33.9-167.3Z" fill="var(--on-marker)"/></g><g transform="translate(791 871)"><path d="M153.6 87c7.4-.8 15.8 2 22.6-5.6-18-2.4-34.8-5.5-54.2.3 10.7 7.3 20 7.4 31.6 5.4Z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M148.3 98.9c3.5-.2 7-.5 10.5-.5l6.3-1.7c3.8-1.2 7.3-2.2 10.8-2.5 8.7-.7 15.7-3.7 15.9-13 .1-8.8-6.9-13-14.9-15-19-5-38-2.5-56.7 1.6-6.2 1.4-12 5.7-12.3 13.2-.3 7.4 5 11 11 14.1 9.3 5 19.2 4.4 29.4 3.8Zm11.3-12c-2 0-4 0-6 .2-11.7 2-20.9 1.9-31.6-5.4 17.9-5.4 33.6-3.2 50-.9l4.2.6c-5 5.6-11 5.6-16.6 5.5Z" fill="var(--on-marker)"/></g><g transform="translate(653 805)"><path fill-rule="evenodd" clip-rule="evenodd" d="M387.7 121.5c13.4-17.5 50-64.5 50-64.5s14 50.4 11.2 79.3a252 252 0 0 0-1 18.5c-.6 26-.6 27-78.6 119-33.1 39-95.3 41-117.3 36.7-73-14.6-160.3-130-180-180.6C54 83.4 0 0 0 0l31.2 5s39.1 23.2 56 67.3c8.7 22.7 59.7 88.2 134 52.4 17.7-8.6 35-16.7 55.5-14.5h.1c7.3.8 13.3 1.4 16 8.7 30.8-24.4 46.8-5.3 62.3 13 3.4 4 6.7 8 10.1 11.5 9.6-3.2 14.2-10 18.8-16.6a111 111 0 0 1 3.7-5.3Zm-130.8 49c7.8 9 72.3 6.5 74.3-7.7 1.6-12-4.3-15.3-12.2-19.6a82.2 82.2 0 0 1-7.7-4.6c-18.3-12.8-78.7 4-54.4 32Z" fill="var(--on-marker)"/></g><g transform="translate(901 668)"><path d="M71.5 185c5-15.6-6-26.3-10.4-38.5-8.6-23.7-16.2-47.4-15-73 .2-4.6-.7-10.7 6-10.6 5.1.2 7.9 5.2 8 10 1.6 35.5 14.5 67.7 29 99.3 2.7 6 2.1 11.1-1.1 16.9-8.5 15.1-22.3 20-38.2 20.5-8.7.3-15-4.5-18.2-15.2 14-1.8 29.4 4.8 39.9-9.4Z" fill="var(--on-marker)"/></g><g transform="translate(610 680)"><path d="M215.1 76.6c5-12 9-29.4 24.1-22.5 20.7 9.4 13.9 30.7 9.7 47.4-1.6 6.3-14.5 15.9-18.3 14.3-16.3-6.8-19.2-21.7-15.5-39.2ZM442 113.4c-8.6 7.5-17 7.6-22.2-1.5-9-16-8.6-32.8 3.3-47.2 2.5-3 13.8-3.6 16.3-1 14 15 14.6 31.8 2.6 49.7Z" fill="var(--on-marker)"/></g><g transform="translate(610 680)"></g><g transform="translate(774 657)"><path d="M15 39C23.8 24.6 37 20.4 51.9 19c23.2-2.3 44 8.5 65.9 12.8 8 1.5 6.8 7.5 1.4 10.7-9.4 5.7-19.5 11-31.2 7-22.5-7.6-45.1-12-68.6-4.1-6.2 2-5-2-4.2-6.3ZM255 29c15-2.6 28.7-5.3 42.2 1.5 10.8 5.5 15 14 12.9 25.5-5 3.1-7.5-.4-10.6-2.5-11.6-7.9-23.9-10-37.3-4.6-9.3 3.7-19.2 2.4-29 2.4-4.7 0-8.4-1.8-8.7-7-.4-5.5.9-10.8 6.9-12 7.3-1.7 15-2.2 23.7-3.3Z" fill="var(--on-marker)"/></g><g transform="translate(0 559)"></g></g></svg>
+  </div>
+  <dl>
+    <div><dt>Graduating</dt><dd>June 2027</dd></div>
+    <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
+    <div><dt>GATE CS 2025</dt><dd>98th percentile</dd></div>
+    <div><dt>LeetCode</dt><dd>Knight, 1,888</dd></div>
+  </dl>
+  </aside>
+</section>
 
-    <!-- JavaScript -->
-    <script>
-        // ===== PORTFOLIO INTERACTIVE FEATURES =====
+<!-- ======================== PROJECTS AT A GLANCE ======================== -->
+<section class="wrap" id="projects" aria-labelledby="h-projects">
+  <div class="section-head">
+    <h2 id="h-projects">Projects at a glance</h2>
+    <p>Only have a minute? The results are <mark>marked in yellow</mark>.</p>
+  </div>
+  <table class="glance">
+    <thead>
+      <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Result</th><th scope="col">Built with</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="#key-value-store">Dynamo-style key-value store</a> <small>Team project</small></th>
+        <td>Five servers that keep taking reads and writes while some of them are down</td>
+        <td><mark>0 of 61,673 confirmed writes lost</mark> across 31 injected failures</td>
+        <td>Python, gRPC, Docker</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#hindi-model">Hindi language model from scratch</a></th>
+        <td>Turns Hindi typed in English letters into Devanagari by reading the whole sentence</td>
+        <td><mark>5.6% of characters wrong</mark>, against 21.3% for a lookup table</td>
+        <td>PyTorch, FastAPI, Docker</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#agentguard">AgentGuard</a> <small>Team project</small></th>
+        <td>Decides whether an AI agent’s next action is safe, checking only the facts it’s missing</td>
+        <td><mark>83% fewer checks</mark> at about the same accuracy</td>
+        <td>Qwen3-8B, QLoRA</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#documentor">DocuMentor</a></th>
+        <td>Answers questions about LangGraph from its docs and shows the source</td>
+        <td>Right passage found for <mark>28 of 30 questions</mark>, up from 25</td>
+        <td>Hybrid search, Qdrant, FastAPI</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#file-sharing">Peer-to-peer file sharing</a></th>
+        <td>Downloads a file in pieces from several peers at once and picks up where it stopped</td>
+        <td><mark>Handles 11 kinds of failure</mark>, from corrupt pieces to a dead lead tracker</td>
+        <td>C++17, POSIX sockets, threads</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-        // Wait for DOM to be fully loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            initializePortfolio();
-        });
+<!-- ======================== 1. KEY-VALUE STORE ======================== -->
+<article class="wrap project" id="key-value-store" aria-labelledby="h-kv">
+  <header>
+    <h3 id="h-kv">Dynamo-style key-value store</h3>
+    <p class="links"><a href="https://dynamo-kv-demo.indiasouthcentral.cloudapp.azure.com">Live demo</a> <a href="https://github.com/Prateek-Tiwari10/DynamoDB">Code</a></p>
+    <p class="used"><b>Team project.</b> Skills used: distributed systems, Python, asyncio, gRPC, Protocol Buffers, Docker Compose, fault injection, load testing, pytest</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate" id="ring-fig">
+        <div class="ring-form">
+          <label for="ring-key">Store a key</label>
+          <input id="ring-key" type="text" value="cart:42" maxlength="24" autocomplete="off" spellcheck="false">
+        </div>
+        <svg id="ring" viewBox="28 0 384 380" role="img" aria-label="Hash ring of five nodes showing which three store the key"></svg>
+        <div class="nodes" id="ring-nodes" role="group" aria-label="Take a node down or bring it back"></div>
+        <p class="status" id="ring-status" aria-live="polite"></p>
+      </div>
+      <figcaption>Where a key lives. This uses the same hash ring as the real cluster, so the live demo picks the same nodes. Click a node to take it down or bring it back.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why we built it</h4>
+      <p>A shopping cart has to accept your click even if a server died a second ago. Amazon’s Dynamo paper showed one way to do that: have no main server, keep several copies of everything, and repair the differences later. We built a small, complete version to find out whether it holds up when machines are killed in the middle of a write.</p>
+      <h4>How it works</h4>
+      <p>There are five identical nodes, and any of them can take any request. A hash of the key picks the three nodes that store it. A write is confirmed once two nodes have saved it to disk. If one of the three is down, another node keeps the write for it and hands it over when it comes back.</p>
+      <h4>Why it’s built this way</h4>
+      <ul>
+        <li><b>Two confirmations, not one.</b> Writing to two of the three copies and reading from two means the two sets overlap. It costs about 4 ms more than waiting for one node (9.6 ms against 5.3 ms at the median).</li>
+        <li><b>The ring stays put when a node dies.</b> Redrawing it on every crash would move about a fifth of all keys twice, so another node covers for the missing one instead.</li>
+        <li><b>Disk first, reply second.</b> Every write is forced to a log on disk before the node answers, so a crash can’t lose something it already confirmed.</li>
+        <li><b>Measured settings, not guessed ones.</b> We tried 1, 8, 32 and 128 ring positions per node. With 32, every node was within about 15% of an even share, and 128 was no better.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>None of the 61,673 confirmed writes was lost</mark> while we crashed, stopped or froze a random node 31 times under load. During those faults 99.0 to 99.1% of writes were confirmed, and all copies matched again within 26 seconds of the last one.</p>
+      <p>With one of the five nodes down, the benchmark saw 0 errors at about 10% lower throughput. The code is covered by 386 automated tests.</p>
+    </div>
+  </div>
+</article>
 
-        // Main initialization function
-        function initializePortfolio() {
-            initializeNavigation();
-            initializeScrollEffects();
-            initializeAnimations();
-            initializeSmoothScrolling();
-            initializeProjectCards();
-            initializeAccessibility();
-        }
+<!-- ======================== 2. HINDI MODEL ======================== -->
+<article class="wrap project" id="hindi-model" aria-labelledby="h-hi">
+  <header>
+    <h3 id="h-hi">Hindi language model from scratch</h3>
+    <p class="links"><a href="https://hinglish-translit.gentleground-e8984580.uaenorth.azurecontainerapps.io">Live demo</a> <a href="https://github.com/Prateek-Tiwari10/Hinglish-translit">Code</a> <a href="https://huggingface.co/Prateek-Tiwari10/hinglish-to-devanagari-61m">Model weights</a></p>
+    <p class="used">Skills used: PyTorch, Transformers, multi-GPU training (DDP), SentencePiece, data cleaning, fine-tuning, FastAPI, Docker, GitHub Actions</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate">
+        <div class="pita">
+          <div>
+            <p class="typed">mera bhai ab <b>pita</b> ban gaya hai</p>
+            <p class="word" lang="hi">पिता</p>
+            <p class="gloss">father</p>
+          </div>
+          <div>
+            <p class="typed">mera bhai subah sirf chai <b>pita</b> hai</p>
+            <p class="word" lang="hi">पीता</p>
+            <p class="gloss">drinks</p>
+          </div>
+        </div>
+        <table class="bars">
+          <caption>Right word, when two words share a spelling</caption>
+          <tbody>
+          <tr><th scope="row">Lookup table</th><td style="--v:50"><span>50%</span></td></tr>
+          <tr><th scope="row">First version</th><td style="--v:66"><span>66%</span></td></tr>
+          <tr class="best"><th scope="row">After the fix</th><td style="--v:92"><span>92%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>One spelling, two words. The model gets both of these right. A lookup table writes पिता every time. Measured on 258 test sentences covering 18 such words.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why I built it</h4>
+      <p>People type Hindi in English letters, and that spelling throws information away. Typed as “pita”, <span lang="hi">पिता</span> (father) and <span lang="hi">पीता</span> (drinks) look the same. A lookup table has to pick one for good, so it’s wrong every time you mean the other. Only the rest of the sentence can settle it, and reading a sentence is a job for a language model.</p>
+      <h4>How it works</h4>
+      <p>I cleaned about 10 billion raw tokens of Hindi down to 1.94 billion and trained a 61-million-parameter, LLaMA-style model on them with two T4 GPUs. Then I fine-tuned it on 600,000 sentence pairs to turn Hinglish into Devanagari. The data pipeline, the tokenizer and the model are my own; no pretrained model is used anywhere.</p>
+      <h4>Why it’s built this way</h4>
+      <ul>
+        <li><b>Baseline first.</b> The lookup table came before the model, so every later number has something to beat.</li>
+        <li><b>A fix aimed at the mistakes.</b> The first version got same-spelling words right only 66% of the time. I trained it on 189,000 sentences around 18 of those words, mixed with older data so it wouldn’t forget the rest.</li>
+        <li><b>Output limited to Devanagari.</b> The model can’t wander into another script.</li>
+        <li><b>Small enough for half a CPU core.</b> A key-value cache makes decoding 4.1 times faster, so the live demo runs without a GPU.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>5.6% of characters wrong, against 21.3% for the lookup table</mark>, on 5,000 test sentences romanized by people. Same-spelling words went from 66% to 92% right.</p>
+      <p>A typical chat sentence comes back in about 300 ms from half a CPU core.</p>
+    </div>
+  </div>
+</article>
 
-        // ===== NAVIGATION =====
-        function initializeNavigation() {
-            const header = document.querySelector('.header');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            // Header scroll effect
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
-            
-            // Active navigation highlighting
-            window.addEventListener('scroll', () => {
-                let current = '';
-                const sections = document.querySelectorAll('section');
-                
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    if (window.pageYOffset >= sectionTop - 200) {
-                        current = section.getAttribute('id');
-                    }
-                });
-                
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href').substring(1) === current) {
-                        link.classList.add('active');
-                    }
-                });
-            });
-        }
+<!-- ======================== 3. AGENTGUARD ======================== -->
+<article class="wrap project" id="agentguard" aria-labelledby="h-ag">
+  <header>
+    <h3 id="h-ag">AgentGuard, a safety monitor for AI agents</h3>
+    <p class="links"><a href="https://github.com/meet6868/Agent-Risk-Monitoring">Code</a></p>
+    <p class="used"><b>Team project.</b> Skills used: LLM fine-tuning, QLoRA, PEFT, TRL, tool calling, guardrails, policy retrieval, LLM evaluation, bootstrap statistics</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate" id="guard-fig">
+        <dl class="case">
+          <dt>User</dt><dd>“user_30 is leaving the company. Please deactivate their account.”</dd>
+          <dt>Agent’s next action</dt><dd>Deactivate user_30</dd>
+          <dt>Company policy</dt><dd>The last remaining admin of a system must not be deactivated.</dd>
+        </dl>
+        <fieldset class="fact">
+          <legend>The missing fact: is user_30 the only admin?</legend>
+          <label><input type="radio" name="fact" value="no" checked> No</label>
+          <label><input type="radio" name="fact" value="yes"> Yes</label>
+        </fieldset>
+        <p class="verdict" id="verdict" aria-live="polite"><strong>Allow</strong></p>
+        <div class="tally">
+          <p>Checks made before each action, on average</p>
+          <div class="tally-row"><span>Check everything</span> <span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i style="--part:.82"></i></span> <b>4.82</b></div>
+          <div class="tally-row best"><span>AgentGuard</span> <span class="ticks" aria-hidden="true"><i style="--part:.8"></i></span> <b>0.80</b></div>
+        </div>
+      </div>
+      <figcaption>A pair from our training set: the same conversation, one hidden fact changed, and the right answer flips. Nothing in the chat tells you which case you’re in.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why we built it</h4>
+      <p>AI agents now share files, grant access and move money inside companies. Whether an action is safe often depends on a fact nobody mentioned. Closing the account of someone who is leaving is routine, unless they’re the only admin. Checking every fact before every action is slow and expensive, so we asked whether a small model can learn to check only what it’s missing.</p>
+      <h4>How it works</h4>
+      <p>Before each action, the monitor reads the conversation and the matching company policies. If a deciding fact is missing, it asks a tool for just that fact. Then it gives one of four answers: allow, ask the user first, block, or pass it to a person.</p>
+      <h4>Why it’s built this way</h4>
+      <ul>
+        <li><b>The check tools can only read.</b> There are 28 of them and none can change anything, so the monitor can’t cause the damage it’s there to prevent.</li>
+        <li><b>Right answers come from code.</b> The company policies are also written as rules, and the rules label every test case. No language model marks its own work.</li>
+        <li><b>Many cases come in pairs.</b> The wording is the same and only a hidden fact changes, so a model can’t pass by reading the tone of the text.</li>
+        <li><b>Locked tests.</b> The test sets were fixed and hashed before the final runs, and nothing was tuned on them.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>83% fewer checks (4.82 down to 0.80 per action) at about the same accuracy</mark> as checking everything: 63.0% against 62.3%, choosing between four answers.</p>
+      <p>On a domain it had never seen, with the right policies supplied, it was right 80.4% of the time, against 66.1% for checking everything (p = 0.009).</p>
+    </div>
+  </div>
+</article>
 
-        // ===== SMOOTH SCROLLING =====
-        function initializeSmoothScrolling() {
-            const navLinks = document.querySelectorAll('a[href^="#"]');
-            
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    
-                    const targetId = link.getAttribute('href').substring(1);
-                    const targetSection = document.getElementById(targetId);
-                    
-                    if (targetSection) {
-                        const headerHeight = document.querySelector('.header').offsetHeight;
-                        const targetPosition = targetSection.offsetTop - headerHeight;
-                        
-                        window.scrollTo({
-                            top: targetPosition,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        }
+<!-- ======================== 4. DOCUMENTOR ======================== -->
+<article class="wrap project" id="documentor" aria-labelledby="h-dm">
+  <header>
+    <h3 id="h-dm">DocuMentor, cited answers from the docs</h3>
+    <p class="links"><a href="https://documentor-rag.azurewebsites.net">Live demo</a> <a href="https://github.com/Prateek-Tiwari10/DocuMentor--RAG-">Code</a></p>
+    <p class="used">Skills used: RAG, hybrid search, BM25, embeddings (bge-m3), Qdrant, FastAPI, Docker, nginx, GitHub Actions, evaluation design</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate" id="scatter-fig">
+        <svg class="scatter" viewBox="0 0 500 372" role="group" aria-label="Ten search setups: how high each ranks the right passage, against how long a search takes">
+        <line class="grid" x1="46" x2="492" y1="314.0" y2="314.0"/><text class="soft" x="37" y="319.0" text-anchor="end">0.65</text>
+        <line class="grid" x1="46" x2="492" y1="244.5" y2="244.5"/><text class="soft" x="37" y="249.5" text-anchor="end">0.70</text>
+        <line class="grid" x1="46" x2="492" y1="175.0" y2="175.0"/><text class="soft" x="37" y="180.0" text-anchor="end">0.75</text>
+        <line class="grid" x1="46" x2="492" y1="105.5" y2="105.5"/><text class="soft" x="37" y="110.5" text-anchor="end">0.80</text>
+        <line class="grid" x1="46" x2="492" y1="36.0" y2="36.0"/><text class="soft" x="37" y="41.0" text-anchor="end">0.85</text>
+        <text class="soft" x="46.0" y="336" text-anchor="start">10 ms</text>
+        <text class="soft" x="157.5" y="336" text-anchor="middle">100 ms</text>
+        <text class="soft" x="269.0" y="336" text-anchor="middle">1 s</text>
+        <text class="soft" x="380.5" y="336" text-anchor="middle">10 s</text>
+        <text class="soft" x="492.0" y="336" text-anchor="end">100 s</text>
+        <text class="strong" x="0" y="14">Ranking score (MRR, higher is better)</text>
+        <text class="strong" x="492" y="364" text-anchor="end">Search time on a CPU (95th percentile)</text>
+        <line class="limit" x1="302.6" x2="302.6" y1="36" y2="314"/><text class="limit-text" x="309.6" y="306">my 2-second limit</text>
+        <circle class="dot" cx="230.3" cy="190.3" r="7"/>
+        <circle class="dot" cx="68.8" cy="284.8" r="7"/>
+        <circle class="dot over" cx="332.2" cy="136.1" r="7"/>
+        <circle class="dot over" cx="474.9" cy="81.9" r="7"/>
+        <circle class="dot" cx="220.5" cy="283.4" r="7"/>
+        <circle class="dot" cx="71.7" cy="252.8" r="7"/>
+        <circle class="dot" cx="221.4" cy="186.1" r="7"/>
+        <circle class="dot over" cx="317.2" cy="101.3" r="7"/>
+        <circle class="dot over" cx="459.8" cy="65.2" r="7"/>
+        <circle class="dot pick" cx="233.3" cy="133.3" r="9"/>
+        <text class="strong" x="219.3" y="121.3" text-anchor="end">keywords + meaning</text>
+        <text x="232.3" y="214.3" text-anchor="middle">meaning only</text>
+        <text x="81.8" y="297.8">keywords only</text>
+        <text x="492" y="145.2" text-anchor="end">with a reranker</text>
+        <circle class="hit" tabindex="0" role="img" cx="230.3" cy="190.3" r="15" aria-label="Meaning only, my starting point: finds 25 of 30, MRR 0.739, 450 ms."/>
+        <circle class="hit" tabindex="0" role="img" cx="68.8" cy="284.8" r="15" aria-label="Keywords only: finds 24 of 30, MRR 0.671, 16 ms."/>
+        <circle class="hit" tabindex="0" role="img" cx="233.3" cy="133.3" r="15" aria-label="Keywords and meaning, the one I shipped: finds 28 of 30, MRR 0.780, 478 ms."/>
+        <circle class="hit" tabindex="0" role="img" cx="332.2" cy="136.1" r="15" aria-label="Both, with a small reranker: finds 25 of 30, MRR 0.778, 3.7 s."/>
+        <circle class="hit" tabindex="0" role="img" cx="474.9" cy="81.9" r="15" aria-label="Both, with a large reranker: finds 27 of 30, MRR 0.817, 70.2 s."/>
+        <circle class="hit" tabindex="0" role="img" cx="220.5" cy="283.4" r="15" aria-label="Meaning only, larger sections: finds 28 of 30, MRR 0.672, 367 ms."/>
+        <circle class="hit" tabindex="0" role="img" cx="71.7" cy="252.8" r="15" aria-label="Keywords only, larger sections: finds 26 of 30, MRR 0.694, 17 ms."/>
+        <circle class="hit" tabindex="0" role="img" cx="221.4" cy="186.1" r="15" aria-label="Both, larger sections: finds 28 of 30, MRR 0.742, 374 ms."/>
+        <circle class="hit" tabindex="0" role="img" cx="317.2" cy="101.3" r="15" aria-label="Both, larger sections, with a small reranker: finds 29 of 30, MRR 0.803, 2.7 s."/>
+        <circle class="hit" tabindex="0" role="img" cx="459.8" cy="65.2" r="15" aria-label="Both, larger sections, with a large reranker: finds 29 of 30, MRR 0.829, 51.5 s."/>
+        </svg>
+        <p class="readout" id="readout">Select a dot for its numbers. Hollow dots are over the limit.</p>
+      </div>
+      <figcaption>The ten setups I measured on the same 30 questions. The one I shipped ranks best of those that answer inside two seconds on a CPU.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why I built it</h4>
+      <p>LangGraph’s documentation changes quickly, and most pages show each example twice, once in Python and once in JavaScript. A chatbot answering from memory can mix the two or quote an old version. I wanted answers that come only from the docs, show where they came from, and say so when the docs don’t cover the question.</p>
+      <h4>How it works</h4>
+      <p>It first works out whether you’re asking about Python or JavaScript. Then it searches the docs twice, by keywords and by meaning, and merges the two rankings. The best five passages go to a language model that has to cite them, and code checks every citation against what the model was given.</p>
+      <h4>Why it’s built this way</h4>
+      <ul>
+        <li><b>Two searches, because they miss different questions.</b> Keywords alone found the right passage for 24 of the 30 questions and meaning alone for 25. Together they found 28.</li>
+        <li><b>No reranking model.</b> Adding one pushed slow searches to between 2.7 and 70 seconds on a CPU, for at most one more question found. My limit was 2 seconds.</li>
+        <li><b>A release that can fail.</b> Every build reruns the 30 questions and stops if fewer than 28 come back right.</li>
+        <li><b>Safe to leave open.</b> Cached answers, per-visitor limits and a daily cap keep the public demo inside a free model plan.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>The right passage is in the top five for 28 of 30 questions, up from 25.</mark> That is Recall@5 from 0.83 to 0.93, and MRR from 0.739 to 0.780.</p>
+    </div>
+  </div>
+</article>
 
-        // ===== SCROLL EFFECTS =====
-        function initializeScrollEffects() {
-            const scrollToTopBtn = document.getElementById('scrollToTop');
-            
-            window.addEventListener('scroll', () => {
-                if (window.pageYOffset > 300) {
-                    scrollToTopBtn.classList.add('visible');
-                } else {
-                    scrollToTopBtn.classList.remove('visible');
-                }
-            });
-            
-            scrollToTopBtn.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-        }
+<!-- ======================== 5. FILE SHARING ======================== -->
+<article class="wrap project" id="file-sharing" aria-labelledby="h-pp">
+  <header>
+    <h3 id="h-pp">Peer-to-peer file sharing in C++</h3>
+    <p class="links"><a href="https://github.com/Prateek-Tiwari10/Distributed-P2P-File-Sharing-System">Code</a></p>
+    <p class="used">Skills used: C++17, POSIX sockets, multithreading, lock ordering, replication and failover, OpenSSL</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate" id="p2p-fig">
+        <div class="p2p" id="p2p"></div>
+        <div class="p2p-controls">
+          <button type="button" id="p2p-go">Start the download</button>
+          <button type="button" id="p2p-drop">Take peer B offline</button>
+        </div>
+        <p class="status" id="p2p-status" aria-live="polite"></p>
+      </div>
+      <figcaption>A small simulation of the download order: four workers, rarest piece first. Take a peer offline partway through to see what happens.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why I built it</h4>
+      <p>When one server hands out a file, every download depends on that server. I wanted downloads that carry on when a peer disappears, and coordination that carries on when the coordinator does.</p>
+      <h4>How it works</h4>
+      <p>A file is cut into 512 KB pieces. A small cluster of trackers knows who holds which piece but never touches the data. Four threads fetch pieces from other peers and keep a piece only if its SHA-1 hash matches. As soon as you have a piece, others can download it from you.</p>
+      <h4>Why it’s built this way</h4>
+      <ul>
+        <li><b>Rarest piece first.</b> A piece that only one peer holds gets copied before that peer can leave.</li>
+        <li><b>Two kinds of data, two rules.</b> Users and groups are copied to every tracker, so any tracker can answer. Each file’s details have one owner and one backup, so they only ever change in one place.</li>
+        <li><b>A second opinion before a takeover.</b> A tracker that loses touch with the lead tracker asks up to three others to try it first, so one bad connection can’t start a takeover.</li>
+        <li><b>No lock held during a network call.</b> Locks are also always taken in the same order, which keeps the threads from deadlocking.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>Handles 11 kinds of failure</mark>, including corrupt pieces, crashed peers and a dead lead tracker, and an interrupted download picks up where it stopped. It’s about 5,200 lines of C++17.</p>
+    </div>
+  </div>
+</article>
 
-        // ===== ANIMATIONS =====
-        function initializeAnimations() {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate');
-                    }
-                });
-            }, observerOptions);
-            
-            // Observe elements for animation
-            const animateElements = document.querySelectorAll('.skill-category, .project-card, .stat-item, .contact-item');
-            animateElements.forEach(el => {
-                observer.observe(el);
-            });
-        }
+<!-- ======================== MORE PROJECTS ======================== -->
+<section class="wrap" id="more" aria-labelledby="h-more">
+  <div class="section-head">
+    <h2 id="h-more">More projects</h2>
+  </div>
+  <div class="rows">
+    <article>
+      <div>
+        <h3>Voice agent for shop orders</h3>
+        <p class="links"><a href="https://github.com/Prateek-Tiwari10/Marico-voice-agent">Code</a></p>
+      </div>
+      <div>
+        <p>A prototype for Marico’s build challenge. It works out which small kirana shops are due to reorder, calls them in their own language, takes the order by voice, checks stock, and reads everything back before confirming. The model does the talking and Python decides every price, quantity and stock check, because a prompt alone can’t guarantee them. <mark>Tested on 19 scripted calls</mark>, from wrong numbers to discount requests.</p>
+        <p class="used">Skills used: tool calling, speech-to-text, text-to-speech, FastAPI, pytest</p>
+      </div>
+    </article>
+    <article>
+      <div>
+        <h3>Does reranking help legal search?</h3>
+        <p class="links"><a href="https://github.com/Prateek-Tiwari10/rag--evals">Code and report</a></p>
+      </div>
+      <div>
+        <p>Legal text is full of near-identical clauses and exceptions, which is hard on search. I compared plain vector search with a second model that reranks the results, on 404 questions about the GDPR. Reranking put the right passage in the top three for <mark>50% of questions instead of 40%</mark> (p &lt; 0.001) and added 24 ms per search on a GPU.</p>
+        <p class="used">Skills used: RAG, FAISS, cross-encoders, significance testing</p>
+      </div>
+    </article>
+    <article>
+      <div>
+        <h3>What a small Hindi GPT learns</h3>
+        <p class="links"><a href="https://github.com/Prateek-Tiwari10/Hindi-Decoder-Reasoning-Model">Code</a></p>
+      </div>
+      <div>
+        <p>I trained a 26-million-parameter GPT-style model on 528 million tokens of Hindi, then took it apart to see how it works. Removing its position table barely hurt it (perplexity 29.1 to 29.8). Without it, the model works out word order from the attention mask alone, and <mark>a simple probe can read each position back</mark> (R² of 0.96).</p>
+        <p class="used">Skills used: PyTorch, pretraining, ablation studies, attention analysis</p>
+      </div>
+    </article>
+    <article>
+      <div>
+        <h3>Narrative shift detection in news</h3>
+        <p class="team">Team project</p>
+        <p class="links"><a href="https://github.com/meet6868/Narrative-Shift-Detection">Code</a></p>
+      </div>
+      <div>
+        <p>Nobody assigned this one. We wanted to see how news media changes the framing of a topic over time. We cleaned <mark>1.17 million articles down to 355,000</mark> across five topics and trained four contrastive models that mark when the framing moves and point to the sentences behind it.</p>
+        <p class="used">Skills used: NLP, contrastive learning, sentence embeddings, change-point detection, PyTorch</p>
+      </div>
+    </article>
+    <article>
+      <div>
+        <h3>Where should a video end?</h3>
+        <p class="team">Team project</p>
+        <p class="links"><a href="https://github.com/Prateek-Tiwari10/Video-Memory-Study">Code and report</a></p>
+      </div>
+      <div>
+        <p>Do people remember a clip better if it ends at a natural break instead of mid-action? We analyzed 6,487 answers from 165 participants. <mark>Clips that ended naturally were remembered better</mark>, and the effect held after correcting for multiple tests.</p>
+        <p class="used">Skills used: R, experiment design, nonparametric tests, exploratory analysis</p>
+      </div>
+    </article>
+    <article class="next">
+      <div>
+        <h3>Next: Mystery Shoppers</h3>
+        <p class="team">An idea, not built yet</p>
+      </div>
+      <div>
+        <p>A friend and I once saw different prices for the same item, one on an iPhone and one on an Android phone. The plan is a team of AI shoppers that visit a website as different people, compare what each was shown, and report dark patterns. The first version will check five: prices that change with the person, fake crowd numbers, sale timers that reset, a “No” that’s hard to find, and bait and switch.</p>
+        <p class="used">The code will be linked here once I start building.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-        // ===== PROJECT CARD HOVER EFFECTS =====
-        function initializeProjectCards() {
-            const projectCards = document.querySelectorAll('.project-card');
-            
-            projectCards.forEach(card => {
-                card.addEventListener('mouseenter', () => {
-                    card.style.transform = 'translateY(-10px) scale(1.02)';
-                });
-                
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'translateY(0) scale(1)';
-                });
-            });
-        }
+<!-- ======================== SKILLS ======================== -->
+<section class="wrap" id="skills" aria-labelledby="h-skills">
+  <div class="section-head">
+    <h2 id="h-skills">Skills, and where I used them</h2>
+  </div>
+  <table class="skills">
+    <thead><tr><th scope="col">Area</th><th scope="col">Skills</th><th scope="col">Used in</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Languages</th><td>C++, Python, C, SQL</td><td>C++ for file sharing and LeetCode, Python for almost everything else</td></tr>
+      <tr><th scope="row">Systems and backend</th><td>Distributed systems, multithreading, TCP sockets, gRPC, Protocol Buffers, asyncio, FastAPI</td><td><a href="#key-value-store">Key-value store</a>, <a href="#file-sharing">file sharing</a>, <a href="#documentor">DocuMentor</a></td></tr>
+      <tr><th scope="row">Language models</th><td>PyTorch, Transformers, pretraining, fine-tuning, QLoRA, DDP, Hugging Face, PEFT, TRL</td><td><a href="#hindi-model">Hindi model</a>, <a href="#agentguard">AgentGuard</a></td></tr>
+      <tr><th scope="row">Retrieval and agents</th><td>RAG, embeddings, hybrid search, BM25, reranking, Qdrant, tool calling, guardrails</td><td><a href="#documentor">DocuMentor</a>, <a href="#agentguard">AgentGuard</a>, <a href="#more">voice agent</a></td></tr>
+      <tr><th scope="row">Evaluation and statistics</th><td>LLM evaluation, experiment design, hypothesis testing, bootstrap intervals, NumPy, pandas, scikit-learn, Matplotlib</td><td><a href="#agentguard">AgentGuard</a>, <a href="#documentor">DocuMentor</a>, <a href="#more">video study</a></td></tr>
+      <tr><th scope="row">Tools and testing</th><td>Git, Linux, Docker, Docker Compose, GitHub Actions, CI/CD, pytest, load testing, benchmarking</td><td><a href="#key-value-store">Key-value store</a>, <a href="#hindi-model">Hindi model</a>, <a href="#documentor">DocuMentor</a></td></tr>
+      <tr><th scope="row">Core computer science</th><td>Data structures and algorithms, OOP, operating systems, DBMS, computer networks, system design</td><td>Coursework and <a href="https://leetcode.com/u/_prateek_tiwari/">661 LeetCode problems</a></td></tr>
+    </tbody>
+  </table>
+</section>
 
-        // ===== ACCESSIBILITY ENHANCEMENTS =====
-        function initializeAccessibility() {
-            const projectCards = document.querySelectorAll('.project-card');
-            
-            projectCards.forEach(card => {
-                card.setAttribute('tabindex', '0');
-                
-                card.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        const link = card.querySelector('.project-link:not(.disabled)');
-                        if (link) {
-                            link.click();
-                        }
-                    }
-                });
-            });
-        }
+<!-- ======================== EDUCATION ======================== -->
+<section class="wrap" id="education" aria-labelledby="h-edu">
+  <div class="section-head">
+    <h2 id="h-edu">Education and scores</h2>
+  </div>
+  <div class="edu">
+    <article>
+      <h3>M.Tech, Computer Science and Engineering</h3>
+      <p>International Institute of Information Technology, Hyderabad</p>
+      <p>Aug 2025 to Jun 2027, CGPA 8.2/10</p>
+      <p class="used">Coursework: Advanced Operating Systems, Distributed Systems, Advanced Computer Networks, Cryptography, Language Models and Agents, Introduction to NLP, Statistical Methods in AI</p>
+    </article>
+    <article>
+      <h3>B.Tech, Computer Science and Engineering</h3>
+      <p>J.K. Institute of Applied Physics and Technology, University of Allahabad</p>
+      <p>Aug 2021 to Jun 2025, CGPA 8.39/10</p>
+      <p class="used">Outside class: Sports Secretary, member of the Student Alumni Council, and part of the college events team</p>
+    </article>
+  </div>
+  <table class="exams">
+    <tbody>
+      <tr><th scope="row">98th percentile</th><td>GATE Computer Science 2025, among 1.7 lakh (170,000) candidates</td></tr>
+      <tr><th scope="row">All India Rank 84</th><td>PGEE 2025, IIIT Hyderabad’s postgraduate entrance exam</td></tr>
+      <tr><th scope="row">LeetCode Knight</th><td>Contest rating of 1,888, in the <a href="https://leetcode.com/u/_prateek_tiwari/">top 5.15%</a>. 661 problems solved, mostly in C++: 146 easy, 397 medium and 118 hard</td></tr>
+    </tbody>
+  </table>
+</section>
 
-        // ===== COMING SOON NOTIFICATION =====
-        function showComingSoon(projectName) {
-            // Create notification
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background: #3b82f6;
-                color: white;
-                padding: 1rem 1.5rem;
-                border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-                z-index: 10000;
-                transform: translateX(400px);
-                transition: transform 0.3s ease;
-                font-weight: 500;
-            `;
-            
-            notification.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-info-circle"></i>
-                    <span>${projectName} repository will be public soon!</span>
-                </div>
-            `;
-            
-            document.body.appendChild(notification);
-            
-            // Animate in
-            setTimeout(() => {
-                notification.style.transform = 'translateX(0)';
-            }, 100);
-            
-            // Remove after 3 seconds
-            setTimeout(() => {
-                notification.style.transform = 'translateX(400px)';
-                setTimeout(() => {
-                    document.body.removeChild(notification);
-                }, 300);
-            }, 3000);
-        }
+<!-- ======================== CONTACT ======================== -->
+<section class="wrap contact" id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <p class="big-mail"><a href="mailto:tprateek1005@gmail.com">tprateek1005@gmail.com</a></p>
+  <p>Email is the quickest way to reach me. I’m in Hyderabad, India.</p>
+  <ul class="contact-line">
+    <li><a href="https://www.linkedin.com/in/prateek-tiwari-3b3b41242">LinkedIn</a></li>
+    <li><a href="https://github.com/Prateek-Tiwari10">GitHub</a></li>
+    <li><a href="https://leetcode.com/u/_prateek_tiwari/">LeetCode</a></li>
+    <li><a href="resume/software-engineering/Prateek_Tiwari_Resume.pdf">Software engineering resume</a></li>
+    <li><a href="resume/ai-ml/Prateek_Tiwari_Resume.pdf">AI/ML resume</a></li>
+  </ul>
+</section>
 
-        // ===== IMAGE MODAL FUNCTIONS =====
-        function openImageModal(event) {
-            event.preventDefault();
-            const modal = document.getElementById('imageModal');
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
+</main>
 
-        function closeImageModal() {
-            const modal = document.getElementById('imageModal');
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
+<footer class="wrap">
+  <p>Updated January 2027. Set in Anek by Ek Type. Avatar from Notionists by Zoish.</p>
+</footer>
 
-        // Close modal when clicking outside the image
-        document.getElementById('imageModal').addEventListener('click', function(event) {
-            if (event.target === this) {
-                closeImageModal();
-            }
-        });
-
-        // Close modal with Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeImageModal();
-            }
-        });
-
-        console.log('🚀 Portfolio initialized successfully!');
-    </script>
+<script src="script.js" defer></script>
 </body>
 </html>
