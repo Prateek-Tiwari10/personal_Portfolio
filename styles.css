@@ -1,4 +1,4 @@
-/* Forest green for headings and actions, charcoal for reading, an apricot highlighter for results. */
+/* Peacock blue for headings and actions, charcoal for reading, a turquoise highlighter for results. */
 
 @font-face {
   font-family: "Anek";
@@ -20,44 +20,44 @@
 :root {
   color-scheme: light;
   --paper: #ffffff;
-  --text: #232b28;
-  --ink: #0e4638;
-  --ink-soft: #566760;
-  --hair: #d2dfd8;
-  --plate: #eef6f2;
-  --pale: #9ccab8;
-  --portrait: #bfe3d4;
-  --marker: #ffcf99;
-  --on-marker: #1b2b25;
+  --text: #20292c;
+  --ink: #0b4d5e;
+  --ink-soft: #52666b;
+  --hair: #cfdde0;
+  --plate: #ecf5f7;
+  --pale: #94c2cc;
+  --portrait: #b7dde4;
+  --marker: #83ebd9;
+  --on-marker: #10292f;
   --down: #b9293a;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0f231d;
-  --text: #e5eee9;
-  --ink: #c6ebdb;
-  --ink-soft: #9db9ae;
-  --hair: #2a473d;
-  --plate: #163029;
-  --pale: #4b7d6b;
-  --portrait: #7fbfa8;
-  --marker: #ffc889;
-  --on-marker: #0f231d;
+  --paper: #0a252d;
+  --text: #e3edef;
+  --ink: #bfe6ee;
+  --ink-soft: #97b6bd;
+  --hair: #23464f;
+  --plate: #10323b;
+  --pale: #437985;
+  --portrait: #74b3c0;
+  --marker: #52dcc4;
+  --on-marker: #0a252d;
   --down: #ff8d97;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0f231d;
-    --text: #e5eee9;
-    --ink: #c6ebdb;
-    --ink-soft: #9db9ae;
-    --hair: #2a473d;
-    --plate: #163029;
-    --pale: #4b7d6b;
-    --portrait: #7fbfa8;
-    --marker: #ffc889;
-    --on-marker: #0f231d;
+    --paper: #0a252d;
+    --text: #e3edef;
+    --ink: #bfe6ee;
+    --ink-soft: #97b6bd;
+    --hair: #23464f;
+    --plate: #10323b;
+    --pale: #437985;
+    --portrait: #74b3c0;
+    --marker: #52dcc4;
+    --on-marker: #0a252d;
     --down: #ff8d97;
   }
 }
@@ -180,7 +180,7 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 #ring .walk { fill: none; stroke: var(--ink); stroke-width: 2; }
 #ring .leader { stroke: var(--ink); stroke-width: 1; }
 #ring .badge { fill: var(--ink); }
-#ring .badge.cover { fill: var(--marker); }
+#ring .badge.cover { fill: var(--marker); stroke: var(--ink); }
 #ring .badge.gone { fill: var(--plate); stroke: var(--down); stroke-dasharray: 3 3; }
 #ring text { fill: var(--text); font-size: 15px; font-weight: 600; }
 #ring .badge-text { fill: var(--paper); text-anchor: middle; font-size: 14px; }
@@ -196,7 +196,7 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 .nodes button:hover { border-color: var(--ink); }
 .nodes button.copy { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .nodes button.copy span { color: inherit; }
-.nodes button.cover { background: var(--marker); border-color: var(--marker); color: var(--on-marker); }
+.nodes button.cover { background: var(--marker); border-color: var(--ink); color: var(--on-marker); }
 .nodes button.cover span { color: inherit; }
 .nodes button.is-down { background: transparent; border: 1px dashed var(--down); color: var(--down); }
 .nodes button.is-down span { color: inherit; }
