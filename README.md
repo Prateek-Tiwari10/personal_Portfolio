@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step, so a push to `ma
 ## Common edits
 
 - **Add a project:** copy one `<article>` inside `<div class="rows">` in `index.html` and change the text.
-- **Mark a result in yellow:** wrap it in `<mark>…</mark>`.
+- **Highlight a result:** wrap it in `<mark>…</mark>`.
 - **Mystery Shoppers:** when the repo exists, replace the "code will be linked here" line with a `<p class="links">` link like the other projects have.
 - **Hindi text:** the Hindi font file only has the letters in the words already on the page. New words still show, in the visitor's own Hindi font.
 

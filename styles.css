@@ -1,4 +1,4 @@
-/* One ink on paper, plus a highlighter for results. Dark mode is a blueprint. */
+/* Forest green for headings and actions, charcoal for reading, an apricot highlighter for results. */
 
 @font-face {
   font-family: "Anek";
@@ -20,39 +20,45 @@
 :root {
   color-scheme: light;
   --paper: #ffffff;
-  --ink: #1b2768;
-  --ink-soft: #525e92;
-  --hair: #cbd4ee;
-  --plate: #edf2fd;
-  --pale: #a9b7e4;
-  --marker: #ffe04a;
-  --on-marker: #1b2768;
-  --down: #c4371f;
+  --text: #232b28;
+  --ink: #0e4638;
+  --ink-soft: #566760;
+  --hair: #d2dfd8;
+  --plate: #eef6f2;
+  --pale: #9ccab8;
+  --portrait: #bfe3d4;
+  --marker: #ffcf99;
+  --on-marker: #1b2b25;
+  --down: #b9293a;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101a4b;
-  --ink: #eef2ff;
-  --ink-soft: #afbbeb;
-  --hair: #33428d;
-  --plate: #17235f;
-  --pale: #4a5aa8;
-  --marker: #ffe04a;
-  --on-marker: #101a4b;
-  --down: #ff9180;
+  --paper: #0f231d;
+  --text: #e5eee9;
+  --ink: #c6ebdb;
+  --ink-soft: #9db9ae;
+  --hair: #2a473d;
+  --plate: #163029;
+  --pale: #4b7d6b;
+  --portrait: #7fbfa8;
+  --marker: #ffc889;
+  --on-marker: #0f231d;
+  --down: #ff8d97;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #101a4b;
-    --ink: #eef2ff;
-    --ink-soft: #afbbeb;
-    --hair: #33428d;
-    --plate: #17235f;
-    --pale: #4a5aa8;
-    --marker: #ffe04a;
-    --on-marker: #101a4b;
-    --down: #ff9180;
+    --paper: #0f231d;
+    --text: #e5eee9;
+    --ink: #c6ebdb;
+    --ink-soft: #9db9ae;
+    --hair: #2a473d;
+    --plate: #163029;
+    --pale: #4b7d6b;
+    --portrait: #7fbfa8;
+    --marker: #ffc889;
+    --on-marker: #0f231d;
+    --down: #ff8d97;
   }
 }
 
@@ -63,18 +69,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 body {
   margin: 0;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--text);
   font: 400 18px/1.6 "Anek", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, p, ul, dl, dd, figure, table, fieldset { margin: 0; padding: 0; }
 ul { list-style: none; }
-h1, h2, h3 { font-weight: 640; font-stretch: 116%; line-height: 1.12; text-wrap: balance; }
+h1, h2, h3 { color: var(--ink); font-weight: 640; font-stretch: 116%; line-height: 1.12; text-wrap: balance; }
 h2 { font-size: 34px; }
 h3 { font-size: 34px; }
 h4 { font-size: 18px; font-weight: 700; line-height: 1.4; }
 b, strong { font-weight: 700; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 table { border-collapse: collapse; width: 100%; }
@@ -99,6 +105,7 @@ button, input { font: inherit; color: inherit; }
 
 .bar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--hair); }
 .bar-in { display: flex; align-items: center; gap: 28px; height: 60px; font-size: 17px; }
+.bar a { color: inherit; }
 .bar-name { font-weight: 700; font-stretch: 108%; text-decoration: none; margin-right: auto; white-space: nowrap; }
 .bar nav { display: flex; gap: 26px; }
 .bar nav a { text-decoration: none; }
@@ -119,7 +126,7 @@ h1 span[lang="hi"] { line-height: 1.22; }
 .button { background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 11px 18px 9px; border-radius: 3px; border: 1px solid var(--ink); }
 .button:hover { background: var(--paper); color: var(--ink); }
 .contact-line { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 16px; }
-.portrait { background: var(--marker); aspect-ratio: 316 / 336; display: flex; align-items: flex-end; overflow: hidden; }
+.portrait { background: var(--portrait); aspect-ratio: 316 / 336; display: flex; align-items: flex-end; overflow: hidden; }
 .portrait svg { display: block; width: 100%; height: auto; margin-bottom: -2px; }
 
 .card dl { font-size: 16px; line-height: 1.4; margin-top: 10px; }
@@ -175,7 +182,7 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 #ring .badge { fill: var(--ink); }
 #ring .badge.cover { fill: var(--marker); }
 #ring .badge.gone { fill: var(--plate); stroke: var(--down); stroke-dasharray: 3 3; }
-#ring text { fill: var(--ink); font-size: 15px; font-weight: 600; }
+#ring text { fill: var(--text); font-size: 15px; font-weight: 600; }
 #ring .badge-text { fill: var(--paper); text-anchor: middle; font-size: 14px; }
 #ring .badge-text.cover { fill: var(--on-marker); }
 #ring .badge-text.gone { fill: var(--down); }
@@ -200,7 +207,7 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 .pita > div { padding-right: 16px; }
 .typed { font-size: 16px; line-height: 1.4; min-height: 2.8em; }
 .typed b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.word { font-size: clamp(72px, 9.4vw, 122px); line-height: 1.36; font-weight: 640; }
+.word { color: var(--ink); font-size: clamp(72px, 9.4vw, 122px); line-height: 1.36; font-weight: 640; }
 .gloss { font-size: 20px; font-weight: 600; }
 .bars { margin-top: 26px; font-size: 16px; }
 .bars caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
@@ -220,7 +227,7 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 .fact label { cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
 .fact input { width: 18px; height: 18px; accent-color: var(--ink); margin: 0; }
 .verdict { font-size: 17px; margin-top: 12px; padding: 14px 18px 12px; background: var(--paper); border: 1px solid var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; min-height: 66px; }
-.verdict strong { font-size: 30px; font-stretch: 116%; font-weight: 640; line-height: 1.2; }
+.verdict strong { color: var(--ink); font-size: 30px; font-stretch: 116%; font-weight: 640; line-height: 1.2; }
 .verdict.block { border-color: var(--down); }
 .verdict.block strong { color: var(--down); }
 .tally { margin-top: 22px; font-size: 16px; }
@@ -233,7 +240,7 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 
 /* figure: ten setups */
 .scatter { display: block; width: 100%; height: auto; overflow: visible; }
-.scatter text { fill: var(--ink); font-size: 15px; }
+.scatter text { fill: var(--text); font-size: 15px; }
 .scatter .soft { fill: var(--ink-soft); }
 .scatter .strong { font-weight: 700; }
 .scatter .grid { stroke: var(--pale); stroke-width: 1; opacity: .7; }
@@ -290,13 +297,13 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 .edu .used { margin-top: 12px; font-size: 17px; }
 .exams { border-top: 1px solid var(--hair); }
 .exams th, .exams td { padding: 14px 32px 13px 0; border-bottom: 1px solid var(--hair); }
-.exams th { width: 36%; font-size: 24px; font-weight: 640; font-stretch: 110%; line-height: 1.2; }
+.exams th { color: var(--ink); width: 36%; font-size: 24px; font-weight: 640; font-stretch: 110%; line-height: 1.2; }
 
 /* ---------- contact ---------- */
 
 .contact { padding-bottom: 80px; }
 .contact h2 { border-top: 2px solid var(--ink); padding-top: 18px; }
-.big-mail { font-size: clamp(26px, 4.8vw, 60px); font-weight: 640; font-stretch: 116%; line-height: 1.2; margin: 14px 0 12px; overflow-wrap: anywhere; }
+.big-mail { color: var(--ink); font-size: clamp(26px, 4.8vw, 60px); font-weight: 640; font-stretch: 116%; line-height: 1.2; margin: 14px 0 12px; overflow-wrap: anywhere; }
 .big-mail a { text-decoration-thickness: 2px; }
 footer { border-top: 1px solid var(--hair); padding: 18px 0 36px; font-size: 16px; color: var(--ink-soft); }
 
