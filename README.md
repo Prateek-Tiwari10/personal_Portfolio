@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step, so a push to `ma
 | `styles.css` | Colors, type and layout. Light and dark colors are at the top |
 | `script.js` | The light/dark button and the interactive figures |
 | `resume/` | The two resume PDFs. Replace a file and keep its name to update it |
-| `assets/` | Fonts, tab icon and the image shown when the link is shared |
+| `assets/` | Fonts, tab icon and the image shown when the link is shared. `assets/github/` holds the pictures on my GitHub profile page |
 | `.github/workflows/pages.yml` | Publishes the site about a minute after each push to `main` |
 
 ## Common edits
