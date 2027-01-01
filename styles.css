@@ -16,6 +16,14 @@
   font-display: swap;
   unicode-range: U+0900-097F, U+200C-200D, U+25CC;
 }
+@font-face {
+  font-family: "Anek";
+  src: url("assets/fonts/anek-rupee.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 100% 122%;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
 
 :root {
   color-scheme: light;
@@ -274,6 +282,26 @@ figcaption { font-size: 16px; line-height: 1.5; margin-top: 12px; text-wrap: pre
 .p2p-controls button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
 .p2p-controls button:disabled { opacity: .5; cursor: default; }
 
+/* figure: five lines from a shopkeeper */
+.says { border: 0; display: grid; gap: 10px; font-size: 17px; line-height: 1.35; }
+.says legend { font-weight: 700; padding: 0 0 8px; }
+.says label { display: flex; gap: 10px; cursor: pointer; }
+.says input { flex: none; width: 18px; height: 18px; accent-color: var(--ink); margin: 2px 0 0; }
+.says small { display: block; font-size: 15px; }
+.says + .case { border-top: 1px solid var(--pale); margin-top: 18px; padding-top: 14px; }
+.says + .case + .verdict { margin-top: 4px; min-height: 92px; align-content: center; }
+
+/* figure: one dot per person */
+.views { border-top: 0; padding-top: 0; }
+.people { display: block; width: 100%; height: auto; margin-top: 16px; overflow: visible; }
+.people text { fill: var(--text); font-size: 15px; }
+.people .soft { fill: var(--ink-soft); }
+.people .strong { font-weight: 700; }
+.people .base { stroke: var(--pale); stroke-width: 1; }
+.people .mean { stroke: var(--ink); stroke-width: 2; }
+.people circle { fill: var(--ink); stroke: var(--ink); stroke-width: 1.4; transition: transform .45s ease; }
+.people .short { fill: var(--plate); }
+
 /* ---------- more projects ---------- */
 
 .rows > article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 12px 60px; padding: 26px 0 28px; border-bottom: 1px solid var(--hair); }
@@ -364,7 +392,7 @@ footer { border-top: 1px solid var(--hair); padding: 18px 0 36px; font-size: 16p
   .nodes button { font-size: 15px; }
   .nodes button span { font-size: 13px; }
   .nodes button { padding-inline: 1px; }
-  .scatter text { font-size: 19px; }
+  .scatter text, .people text { font-size: 19px; }
   .cells { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .tally-row { grid-template-columns: 124px 1fr auto; }
   .ticks { gap: 3px; }
@@ -379,6 +407,7 @@ footer { border-top: 1px solid var(--hair); padding: 18px 0 36px; font-size: 16p
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .people circle { transition: none; }
 }
 
 @media print {

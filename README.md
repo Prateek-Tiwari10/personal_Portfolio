@@ -26,6 +26,8 @@ Plain HTML, CSS and JavaScript. No framework and no build step, so a push to `ma
 - The search chart plots the ten setups in the [DocuMentor](https://github.com/Prateek-Tiwari10/DocuMentor--RAG-) README.
 - The missing-fact example is a pair from the [AgentGuard](https://github.com/meet6868/Agent-Risk-Monitoring) training set.
 - The download figure is a small simulation of the [file sharing](https://github.com/Prateek-Tiwari10/Distributed-P2P-File-Sharing-System) order, not real traffic.
+- The shopkeeper figure shows what the [voice agent](https://github.com/Prateek-Tiwari10/Marico-voice-agent)'s order code answers for shop R041 in its sample data.
+- The memory figure is one dot per person, recomputed from the raw answers in the [movie memory study](https://github.com/Prateek-Tiwari10/Video-Memory-Study) with its own cleaning rules.
 
 ## Credits
 

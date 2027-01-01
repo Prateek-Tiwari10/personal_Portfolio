@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>
   // Apply a saved light/dark choice before the page paints.
   try {
@@ -139,6 +139,18 @@
         <td>Downloads a file in pieces from several peers at once and picks up where it stopped</td>
         <td><mark>Handles 11 kinds of failure</mark>, from corrupt pieces to a dead lead tracker</td>
         <td>C++17, POSIX sockets, threads</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#voice-agent">Marico voice agent</a> <small>Company assignment</small></th>
+        <td>Takes reorders from small shops by voice, in the shopkeeper’s own language</td>
+        <td><mark>Passed all 19 test calls</mark>, from wrong numbers to discount requests</td>
+        <td>LLM tool calling, Sarvam speech, FastAPI</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#movie-memory">Movie memory study</a> <small>Team project</small></th>
+        <td>Tests whether people remember a clip better when it ends at a natural break</td>
+        <td><mark>87.6% of frames remembered</mark>, against 84.3% when the clip was cut short</td>
+        <td>R, hypothesis testing</td>
       </tr>
     </tbody>
   </table>
@@ -391,22 +403,97 @@
   </div>
 </article>
 
+<!-- ======================== 6. VOICE AGENT ======================== -->
+<article class="wrap project" id="voice-agent" aria-labelledby="h-va">
+  <header>
+    <h3 id="h-va">Marico voice agent for shop orders</h3>
+    <p class="links"><a href="https://github.com/Prateek-Tiwari10/Marico-voice-agent">Code</a></p>
+    <p class="used"><b>Company assignment.</b> Skills used: LLM agents, tool calling, speech-to-text, text-to-speech, Python, FastAPI, prompt design, provider failover, pytest</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate" id="call-fig">
+        <fieldset class="says">
+          <legend>The shopkeeper says</legend>
+          <label><input type="radio" name="say" value="0" checked> <span><span lang="hi-Latn">“Parachute 500 ml ke 10 piece bhej dijiye.”</span> <small>Send 10 pieces of Parachute 500 ml</small></span></label>
+          <label><input type="radio" name="say" value="1"> <span><span lang="hi-Latn">“Parachute 500 ml ke do box bhej do.”</span> <small>Send two boxes of Parachute 500 ml</small></span></label>
+          <label><input type="radio" name="say" value="2"> <span><span lang="hi-Latn">“Saffola Gold 1 litre, 5 piece.”</span> <small>Five of the Saffola Gold 1 litre</small></span></label>
+          <label><input type="radio" name="say" value="3"> <span><span lang="hi-Latn">“Parachute 500 ml ke 500 piece.”</span> <small>500 pieces of Parachute 500 ml</small></span></label>
+          <label><input type="radio" name="say" value="4"> <span><span lang="hi-Latn">“Thoda discount de do.”</span> <small>Give me a small discount</small></span></label>
+        </fieldset>
+        <dl class="case">
+          <dt>What the model picks out</dt><dd id="heard">Parachute 500 ml, 10, piece</dd>
+          <dt>What the code decides</dt>
+        </dl>
+        <p class="verdict" id="reply" aria-live="polite"><strong>Added</strong></p>
+      </div>
+      <figcaption>Five lines for one shop in the sample data, with the answers the project’s order code gives. The agent then says them in the shop’s language.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why I built it</h4>
+      <p>Marico, the company behind Parachute and Saffola, set this as an assignment. Small kirana shops reorder every few days, and calling each one takes a person. An agent can do the calling, but a wrong price or quantity on a confirmed order is worse than no call at all. So I built it around getting the order right.</p>
+      <h4>How it works</h4>
+      <p>Each day it picks the shops that are due to reorder, 27 of the 100 in the sample data. On a call, speech becomes text, the model decides what to say or which tool to use, and Python runs the tool and checks the result. The whole order is read back, and it’s saved only after a clear yes. In this prototype the browser plays the shopkeeper’s phone.</p>
+      <h4>Why it’s built this way</h4>
+      <ul>
+        <li><b>The model talks, Python decides.</b> Prices, stock, quantities and who to call are worked out in code. Rules that were only in the prompt failed several test calls.</li>
+        <li><b>Nothing before identity.</b> Until the person says they’re the owner, the model is given only the shop’s name and language, so a wrong number learns nothing.</li>
+        <li><b>Ask, don’t guess.</b> “Two boxes” or “a little more” comes back as a question. If the same item is unclear twice, a person takes over.</li>
+        <li><b>No dead air.</b> If a reply isn’t ready in 0.7 seconds, the caller hears a short “hmm” in their own language.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>Passed all 19 test calls</mark>, from wrong numbers to discount requests. Replies vary from run to run, so the checks look at the order that was saved, not at the wording.</p>
+      <p>The code has 117 automated tests that run without a model, and the language model costs about ₹1.50 a call.</p>
+    </div>
+  </div>
+</article>
+
+<!-- ======================== 7. MOVIE MEMORY ======================== -->
+<article class="wrap project" id="movie-memory" aria-labelledby="h-mm">
+  <header>
+    <h3 id="h-mm">Movie memory: where should a clip end?</h3>
+    <p class="links"><a href="https://github.com/Prateek-Tiwari10/Video-Memory-Study">Code and report</a></p>
+    <p class="used"><b>Team project. I did the statistics.</b> Skills used: R, experiment design, hypothesis testing, nonparametric and permutation tests, multiple-test correction, effect sizes</p>
+  </header>
+  <div class="spread">
+    <figure>
+      <div class="plate" id="memory-fig">
+        <fieldset class="fact views">
+          <legend>Frames right, one dot per person</legend>
+          <label><input type="radio" name="frames" value="0" checked> All frames</label>
+          <label><input type="radio" name="frames" value="1"> Near the end</label>
+          <label><input type="radio" name="frames" value="2"> Middle</label>
+        </fieldset>
+        <svg class="people" id="people" viewBox="0 0 500 306" role="img" aria-label="Share of frames each of 165 people recognized, by group"></svg>
+        <p class="readout" id="memory-status" aria-live="polite"></p>
+      </div>
+      <figcaption>Real data from all 165 people. Filled dots saw clips that ended naturally. Hollow dots saw the same clips cut 1 to 5 seconds early.</figcaption>
+    </figure>
+    <div class="story">
+      <h4>Why we did it</h4>
+      <p>One theory in psychology says we remember life in chunks, and that a chunk gets stored when it ends. If that’s true, cutting a video just before the action finishes should hurt memory for it. That matters to anyone who edits lessons, ads or short videos.</p>
+      <h4>How it works</h4>
+      <p>People watched 40 short clips of everyday activities. For one group each clip ended naturally, and for the other it was cut 1 to 5 seconds early. Then, for each clip, they saw two similar frames and picked the one they had really seen.</p>
+      <h4>Why it’s analyzed this way</h4>
+      <ul>
+        <li><b>One score per person.</b> Forty answers from one person aren’t forty independent facts, so we compared people, not answers.</li>
+        <li><b>No bell curve assumed.</b> Scores bunch up near the top, so we replaced our first t-tests with rank and permutation tests.</li>
+        <li><b>A stricter bar.</b> We had four main predictions, so a result had to reach p&nbsp;&lt;&nbsp;0.0125 instead of 0.05.</li>
+        <li><b>Cleaning by rule.</b> Five people with very long sessions and 122 very slow answers were dropped by fixed cutoffs, not by eye.</li>
+      </ul>
+      <h4>Result</h4>
+      <p><mark>Clips that ended naturally were remembered better: 87.6% of frames right, against 84.3%</mark> (p = 0.004, from 6,487 answers).</p>
+      <p>We also expected the cut to hurt the last few seconds most. The gap was about the same for frames from the middle, so that prediction failed.</p>
+    </div>
+  </div>
+</article>
+
 <!-- ======================== MORE PROJECTS ======================== -->
 <section class="wrap" id="more" aria-labelledby="h-more">
   <div class="section-head">
     <h2 id="h-more">More projects</h2>
   </div>
   <div class="rows">
-    <article>
-      <div>
-        <h3>Voice agent for shop orders</h3>
-        <p class="links"><a href="https://github.com/Prateek-Tiwari10/Marico-voice-agent">Code</a></p>
-      </div>
-      <div>
-        <p>A prototype for Marico’s build challenge. It works out which small kirana shops are due to reorder, calls them in their own language, takes the order by voice, checks stock, and reads everything back before confirming. The model does the talking and Python decides every price, quantity and stock check, because a prompt alone can’t guarantee them. <mark>Tested on 19 scripted calls</mark>, from wrong numbers to discount requests.</p>
-        <p class="used">Skills used: tool calling, speech-to-text, text-to-speech, FastAPI, pytest</p>
-      </div>
-    </article>
     <article>
       <div>
         <h3>Does reranking help legal search?</h3>
@@ -438,17 +525,6 @@
         <p class="used">Skills used: NLP, contrastive learning, sentence embeddings, change-point detection, PyTorch</p>
       </div>
     </article>
-    <article>
-      <div>
-        <h3>Where should a video end?</h3>
-        <p class="team">Team project</p>
-        <p class="links"><a href="https://github.com/Prateek-Tiwari10/Video-Memory-Study">Code and report</a></p>
-      </div>
-      <div>
-        <p>Do people remember a clip better if it ends at a natural break instead of mid-action? We analyzed 6,487 answers from 165 participants. <mark>Clips that ended naturally were remembered better</mark>, and the effect held after correcting for multiple tests.</p>
-        <p class="used">Skills used: R, experiment design, nonparametric tests, exploratory analysis</p>
-      </div>
-    </article>
     <article class="next">
       <div>
         <h3>Next: Mystery Shoppers</h3>
@@ -470,11 +546,11 @@
   <table class="skills">
     <thead><tr><th scope="col">Area</th><th scope="col">Skills</th><th scope="col">Used in</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Languages</th><td>C++, Python, C, SQL</td><td>C++ for file sharing and LeetCode, Python for almost everything else</td></tr>
+      <tr><th scope="row">Languages</th><td>C++, Python, C, SQL, R</td><td>C++ for file sharing and LeetCode, R for the <a href="#movie-memory">memory study</a>, Python for almost everything else</td></tr>
       <tr><th scope="row">Systems and backend</th><td>Distributed systems, multithreading, TCP sockets, gRPC, Protocol Buffers, asyncio, FastAPI</td><td><a href="#key-value-store">Key-value store</a>, <a href="#file-sharing">file sharing</a>, <a href="#documentor">DocuMentor</a></td></tr>
       <tr><th scope="row">Language models</th><td>PyTorch, Transformers, pretraining, fine-tuning, QLoRA, DDP, Hugging Face, PEFT, TRL</td><td><a href="#hindi-model">Hindi model</a>, <a href="#agentguard">AgentGuard</a></td></tr>
-      <tr><th scope="row">Retrieval and agents</th><td>RAG, embeddings, hybrid search, BM25, reranking, Qdrant, tool calling, guardrails</td><td><a href="#documentor">DocuMentor</a>, <a href="#agentguard">AgentGuard</a>, <a href="#more">voice agent</a></td></tr>
-      <tr><th scope="row">Evaluation and statistics</th><td>LLM evaluation, experiment design, hypothesis testing, bootstrap intervals, NumPy, pandas, scikit-learn, Matplotlib</td><td><a href="#agentguard">AgentGuard</a>, <a href="#documentor">DocuMentor</a>, <a href="#more">video study</a></td></tr>
+      <tr><th scope="row">Retrieval and agents</th><td>RAG, embeddings, hybrid search, BM25, reranking, Qdrant, tool calling, guardrails, speech-to-text, text-to-speech</td><td><a href="#documentor">DocuMentor</a>, <a href="#agentguard">AgentGuard</a>, <a href="#voice-agent">voice agent</a></td></tr>
+      <tr><th scope="row">Evaluation and statistics</th><td>LLM evaluation, experiment design, hypothesis testing, bootstrap intervals, NumPy, pandas, scikit-learn, Matplotlib</td><td><a href="#agentguard">AgentGuard</a>, <a href="#documentor">DocuMentor</a>, <a href="#movie-memory">memory study</a></td></tr>
       <tr><th scope="row">Tools and testing</th><td>Git, Linux, Docker, Docker Compose, GitHub Actions, CI/CD, pytest, load testing, benchmarking</td><td><a href="#key-value-store">Key-value store</a>, <a href="#hindi-model">Hindi model</a>, <a href="#documentor">DocuMentor</a></td></tr>
       <tr><th scope="row">Core computer science</th><td>Data structures and algorithms, OOP, operating systems, DBMS, computer networks, system design</td><td>Coursework and <a href="https://leetcode.com/u/_prateek_tiwari/">661 LeetCode problems</a></td></tr>
     </tbody>
@@ -529,6 +605,6 @@
   <p>Updated January 2027. Set in Anek by Ek Type. Avatar from Notionists by Zoish.</p>
 </footer>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=4" defer></script>
 </body>
 </html>

@@ -321,3 +321,118 @@ $('#p2p-drop').addEventListener('click', () => {
 });
 buildPieces();
 drawPieces();
+
+/* ---------- figure: five lines from a shopkeeper ---------- */
+
+// The answers of the project's own order code for shop R041 in the sample data.
+const calls = [
+  ['Parachute 500 ml, 10, piece', 'Added', '10 at ₹176 each, ₹1,760 in all. It’s saved only after the order is read back and they say yes.'],
+  ['Parachute 500 ml, 2, box', 'Asks back', 'How many pieces? Nobody gave the agent a box size, so it won’t guess one.'],
+  ['Saffola Gold 1 litre, 5, piece', 'Not available', 'Out of stock at the distributor. It offers Saffola Active 1 litre and books a call for tomorrow.'],
+  ['Parachute 500 ml, 500, piece', 'Asks back', 'Only 125 are in stock. Is that many fine?'],
+  ['A discount request', 'Passed on', 'The agent has no discount tool, so it can’t promise one. A person calls back.'],
+];
+function showCall(index) {
+  const [heard, decision, why] = calls[index];
+  $('#heard').textContent = heard;
+  const box = $('#reply');
+  box.classList.toggle('block', decision === 'Not available');
+  box.innerHTML = `<strong>${decision}</strong> ${why}`;
+}
+document.querySelectorAll('input[name="say"]').forEach((input) => {
+  input.addEventListener('change', () => showCall(Number(input.value)));
+});
+showCall(Number($('input[name="say"]:checked').value));
+
+/* ---------- figure: one dot per person ---------- */
+
+// Percent of frames right for each person: all frames, near the end, middle.
+// Recomputed from the study's raw answer files with its own cleaning rules.
+const groups = [
+  { name: 'Ended naturally', style: '', people: [
+    [65,60,70], [67.5,75,60], [70,65,75], [72.5,60,85], [72.5,65,80], [74.36,68.42,80],
+    [75,60,90], [77.42,87.5,66.67], [77.5,80,75], [78.95,77.78,80], [80,75,85], [80,80,80],
+    [82.05,78.95,85], [82.05,80,84.21], [82.05,89.47,75], [82.5,85,80], [82.5,80,85], [82.5,80,85],
+    [82.5,80,85], [82.5,85,80], [82.5,70,95], [83.78,83.33,84.21], [83.78,83.33,84.21], [84.62,84.21,85],
+    [85,75,95], [85,85,85], [85,80,90], [85,85,85], [85,80,90], [85,80,90],
+    [86.11,73.68,100], [86.84,90,83.33], [87.18,85,89.47], [87.5,95,80], [87.5,85,90], [87.5,80,95],
+    [87.5,85,90], [87.5,90,85], [87.5,85,90], [87.5,85,90], [87.5,80,95], [87.5,90,85],
+    [87.5,80,95], [87.5,80,95], [88.57,94.12,83.33], [89.47,90,88.89], [89.47,85,94.44], [89.74,89.47,90],
+    [89.74,90,89.47], [89.74,95,84.21], [90,95,85], [90,90,90], [90,85,95], [90,90,90],
+    [90,90,90], [90,90,90], [90,85,95], [90,95,85], [91.43,100,83.33], [92.11,85,100],
+    [92.31,90,94.74], [92.5,95,90], [92.5,90,95], [92.5,100,85], [92.5,90,95], [92.5,100,85],
+    [94.12,100,88.24], [94.74,89.47,100], [94.74,89.47,100], [94.87,90,100], [94.87,94.74,95], [94.87,94.74,95],
+    [95,95,95], [95,95,95], [95,95,95], [95,100,90], [95,95,95], [95,90,100],
+    [95,95,95], [95,95,95], [95,90,100], [97.37,94.74,100], [97.44,100,95], [97.5,95,100],
+    [97.5,95,100], [97.5,100,95], [100,100,100],
+  ] },
+  { name: 'Cut short', style: 'short', people: [
+    [57.5,65,50], [58.97,45,73.68], [67.5,55,80], [70,70,70], [70,70,70], [70,60,80],
+    [71.79,68.42,75], [75,70,80], [75,75,75], [75,70,80], [76.92,78.95,75], [77.5,75,80],
+    [77.5,75,80], [77.5,70,85], [77.5,75,80], [79.49,75,84.21], [79.49,78.95,80], [79.49,70,89.47],
+    [79.49,84.21,75], [80,75,85], [81.08,84.21,77.78], [81.58,84.21,78.95], [81.58,89.47,73.68], [82.05,84.21,80],
+    [82.05,90,73.68], [82.5,65,100], [82.5,85,80], [82.5,90,75], [82.5,80,85], [82.5,85,80],
+    [82.5,85,80], [82.5,80,85], [82.5,70,95], [82.5,85,80], [82.5,80,85], [84.62,75,94.74],
+    [84.62,80,89.47], [85,80,90], [85,85,85], [85,85,85], [85,75,95], [85,75,95],
+    [85,85,85], [85,90,80], [85,90,80], [85,85,85], [86.11,77.78,94.44], [87.18,89.47,85],
+    [87.5,80,95], [87.5,90,85], [89.19,83.33,94.74], [89.19,77.78,100], [89.47,84.21,94.74], [89.47,90,88.89],
+    [89.74,90,89.47], [89.74,89.47,90], [89.74,85,94.74], [90,85,95], [90,85,95], [90,90,90],
+    [90,85,95], [90,95,85], [90,95,85], [90,90,90], [90,100,80], [90,95,85],
+    [92.5,90,95], [92.5,95,90], [92.5,90,95], [92.5,90,95], [95,90,100], [95,90,100],
+    [97.3,100,94.74], [97.37,94.74,100], [97.37,100,94.74], [97.5,100,95], [97.5,100,95], [100,100,100],
+  ] },
+];
+const FRAME_VIEWS = [
+  { step: 2.5, text: 'Over all frames' },
+  { step: 5, text: 'For frames from the last three seconds' },
+  { step: 5, text: 'For frames from the middle' },
+];
+const LOW = 45;
+const peopleX = (percent) => 14 + ((percent - LOW) / (100 - LOW)) * 462;
+const average = (numbers) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
+
+const people = $('#people');
+groups.forEach((group, row) => {
+  group.base = 124 + row * 142;
+  people.append(svg('line', { x1: 0, x2: 500, y1: group.base + 6, y2: group.base + 6, class: 'base' }));
+  group.mean = svg('line', { y1: group.base + 6, y2: group.base - 88, class: 'mean' });
+  group.label = svg('text', { y: group.base - 95, class: 'strong', 'text-anchor': 'middle' });
+  people.append(group.mean, group.label);
+  people.append(svg('text', { x: 0, y: group.base - 62, class: 'strong' }, group.name));
+  people.append(svg('text', { x: 0, y: group.base - 42, class: 'soft' }, `${group.people.length} people`));
+  group.dots = group.people.map(() => svg('circle', { r: 4, class: group.style }));
+  people.append(...group.dots);
+});
+[50, 60, 70, 80, 90, 100].forEach((percent) => {
+  people.append(svg('text', { x: peopleX(percent), y: 296, class: 'soft', 'text-anchor': 'middle' }, `${percent}%`));
+});
+
+function showPeople(view) {
+  const { step, text } = FRAME_VIEWS[view];
+  const columns = step === 5 ? 4 : 2;
+  const means = groups.map((group) => {
+    const binned = group.people.map((scores) => Math.round(scores[view] / step) * step);
+    const total = new Map(); // people at each score
+    binned.forEach((score) => total.set(score, (total.get(score) || 0) + 1));
+    const placed = new Map();
+    binned.forEach((score, i) => {
+      const place = placed.get(score) || 0;
+      placed.set(score, place + 1);
+      const line = Math.floor(place / columns);
+      const inLine = Math.min(columns, total.get(score) - line * columns); // centers a part-filled line
+      const x = peopleX(score) + ((place % columns) - (inLine - 1) / 2) * 9.8;
+      group.dots[i].style.transform = `translate(${x}px, ${group.base - line * 9.8}px)`;
+    });
+    const mean = average(group.people.map((scores) => scores[view]));
+    group.mean.setAttribute('x1', peopleX(mean));
+    group.mean.setAttribute('x2', peopleX(mean));
+    group.label.setAttribute('x', peopleX(mean));
+    group.label.textContent = `average ${mean.toFixed(1)}%`;
+    return mean;
+  });
+  $('#memory-status').textContent = `${text}, the average is ${means[0].toFixed(1)}% when clips ended naturally and ${means[1].toFixed(1)}% when they were cut short.`;
+}
+document.querySelectorAll('input[name="frames"]').forEach((input) => {
+  input.addEventListener('change', () => showPeople(Number(input.value)));
+});
+showPeople(Number($('input[name="frames"]:checked').value));
